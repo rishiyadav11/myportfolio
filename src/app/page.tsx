@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
-import { site, whatsappLink, mailtoLink } from "@/content/site";
+import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
+import { site, mailtoLink } from "@/content/site";
 import { projects, getProject } from "@/content/projects";
-import { services, process } from "@/content/services";
 import { latestPosts, formatDate } from "@/content/posts";
 import { pageMetadata } from "@/lib/seo";
 import { personSchema, websiteSchema } from "@/lib/schema";
@@ -12,17 +11,17 @@ import { ButtonLink } from "@/components/Button";
 import { TrackedLink } from "@/components/TrackedLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Hero } from "@/components/Hero";
-import { ClientMarquee } from "@/components/ClientMarquee";
-import { WorkReel, type ReelItem } from "@/components/motion/WorkReel";
+import { VelocityMarquee } from "@/components/motion/VelocityMarquee";
+import { WorkIndex, type WorkItem } from "@/components/motion/WorkIndex";
 import { ScrubWords } from "@/components/motion/ScrubWords";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { Contours, CurlyArrow, ServiceIllo, Sparkle, Squiggle, Star, StepArrow } from "@/components/graphics";
+import { KineticText } from "@/components/motion/KineticText";
 
-const HOME_TITLE = "Rishi Yadav: Full-Stack Developer & Web Consultant, Narnaul, Haryana";
+const HOME_TITLE = "Rishi Yadav: Forward Deployed Engineer";
 const base = pageMetadata({
   title: HOME_TITLE,
   description:
-    "Rishi Yadav is a full-stack developer and web consultant in Narnaul, Haryana. Fast, reliable websites and web apps for clinics, institutes and businesses.",
+    "Rishi Yadav is a forward deployed engineer. He works directly with the people who have a business problem, scopes what will help, and ships it: React and Next.js front ends, Node.js and Postgres behind them, LLM features where they earn their place. Open to remote roles.",
   path: "/",
 });
 
@@ -33,29 +32,74 @@ export const metadata: Metadata = {
   twitter: { ...base.twitter, title: HOME_TITLE },
 };
 
-// A varied selection for the home reel: healthcare, a web app, AI, education, hospitality, retail.
+// Products that solved a specific problem first, then the sites.
 const REEL = [
-  "vijay-hospital",
   "happy-laptops-repair",
   "reviewboost-ai",
+  "rb-health-club",
+  "revonix-labs",
   "pariksha-career-institute",
-  "saawariya-hotels",
-  "electronic-smart-plaza",
+  "vijay-hospital",
+];
+
+/**
+ * Problem → fix pairs. Every line is drawn from the project write-ups and the resume;
+ * no invented numbers. Rishi: add a real result to any of these when you have one.
+ */
+const cases = [
+  {
+    slug: "happy-laptops-repair",
+    who: "Electronics repair shop",
+    problem: "Customers kept phoning the shop to ask whether their laptop was ready.",
+    fix: "A ticket number on every job slip and a status page they check themselves. Staff run the workshop from an installable web app.",
+  },
+  {
+    slug: "reviewboost-ai",
+    who: "Local businesses",
+    problem: "Owners knew reviews mattered but had no time to reply, and generic AI replies sounded fake.",
+    fix: "Replies drafted with retrieval over each business's own details, and a person approves every one before it posts.",
+  },
+  {
+    slug: "rb-health-club",
+    who: "Gym and fitness club",
+    problem: "Memberships, new leads and staff access needed one place, not three.",
+    fix: "An admin dashboard with membership flows, lead capture and role-based access, next to the public site.",
+  },
+];
+
+/** How I work: four steps, the way a forward deployed engineer runs a problem. */
+const strengths = [
+  {
+    name: "Find the real problem",
+    text: "I talk to the people doing the work, like the front desk, the workshop and the owner. The request is a clue, not the spec.",
+    tools: "calls · site visits · notes",
+  },
+  {
+    name: "Scope it in writing",
+    text: "What we'll build, what we won't, and how we'll know it worked, agreed before any code.",
+    tools: "one-page scope · demo plan",
+  },
+  {
+    name: "Build it end to end",
+    text: "Front end, API, database and the LLM piece if it earns its place. No waiting on another team to start.",
+    tools: "React · Next.js · Node.js · Postgres",
+  },
+  {
+    name: "Stay until it's used",
+    text: "Ship, watch real people use it, fix what confuses them. Launch is the middle of the job, not the end.",
+    tools: "feedback · fixes · handover",
+  },
 ];
 
 const engineeringStack = [
-  "Next.js",
   "React",
+  "Next.js",
   "TypeScript",
   "Tailwind CSS",
   "Node.js",
-  "Python",
-  "FastAPI",
+  "tRPC",
   "PostgreSQL",
-  "LLM integrations",
-  "RAG and vector databases",
-  "Shopify",
-  "WordPress",
+  "LLM APIs and RAG",
 ];
 
 /** Heading row used by home sections: big title on the left, a quiet link on the right. */
@@ -95,14 +139,13 @@ function SectionHead({
 }
 
 export default function HomePage() {
-  const reel: ReelItem[] = REEL.map(getProject)
+  const work: WorkItem[] = REEL.map(getProject)
     .filter((p) => p !== undefined)
     .map((p) => ({
       slug: p.slug,
-      client: p.client,
-      industry: p.industry,
-      city: p.city,
-      summary: p.summary,
+      name: p.client.replace(" repair tracker", " Repairs"),
+      kind: p.summary,
+      stack: p.stack.slice(0, 3).join(", "),
       image: p.screenshots.desktop,
       alt: p.screenshots.desktopAlt,
     }));
@@ -113,7 +156,16 @@ export default function HomePage() {
       <JsonLd data={[personSchema(), websiteSchema()]} />
       <Hero />
 
-      <ClientMarquee names={projects.map((p) => p.client)} />
+      <VelocityMarquee
+        label="Listen, scope, build, ship, support"
+        className="display-x -rotate-2 border-y-[1.5px] border-ink bg-accent py-3 text-[17vw] text-accent-ink md:text-[9vw]"
+        rows={[{ words: ["Listen", "Scope", "Build", "Ship", "Support"] }]}
+      />
+      <VelocityMarquee
+        label="React, Next.js, TypeScript, Node.js, PostgreSQL, LLM APIs"
+        className="display-x mt-3 py-2 text-[13vw] text-ink md:text-[7vw]"
+        rows={[{ words: ["React", "Next.js", "TypeScript", "Node.js", "Postgres", "LLM APIs"], outline: true, reverse: true }]}
+      />
 
       {/* Selected work: pinned horizontal reel on desktop */}
       <section aria-labelledby="work-title" className="pt-20 md:pt-28">
@@ -123,57 +175,51 @@ export default function HomePage() {
             eyebrow="Selected work"
             title={
               <>
-                Websites people <em>actually use</em>
+                Shipped, <em>not mocked up</em>
               </>
             }
-            intro={`${projects.length} live sites and web apps, mostly for businesses in Narnaul. Open any of them on your phone.`}
+            intro={`${projects.length} products and sites in production. Real businesses, real users. I built each one, and every link is live.`}
             link={{ href: "/work", label: `All ${projects.length} case studies` }}
           />
         </Container>
-        <WorkReel items={reel} />
+        <Container>
+          <WorkIndex items={work} />
+        </Container>
       </section>
 
-      {/* Services as large numbered rows */}
-      <section aria-labelledby="services-title" className="py-20 md:py-28">
+      {/* Problem → fix: the proof a forward deployed engineer needs */}
+      <section aria-labelledby="cases-title" className="border-t-[1.5px] border-ink bg-surface-2/60 py-20 md:py-28">
         <Container>
           <SectionHead
-            id="services-title"
-            eyebrow="What I do"
+            id="cases-title"
+            eyebrow="Problems I've solved"
             title={
               <>
-                Four ways <em>I can help</em>
+                The request was a clue. <em>The fix was this.</em>
               </>
             }
-            intro="Every project starts with a written scope and a fixed quote, so you know the cost before work begins."
-            link={{ href: "/work-with-me", label: "Services and process" }}
+            intro="Every project starts with someone's real day going wrong. Here are three, in their words and then mine."
           />
-          <ol data-reveal-stagger className="border-t-[1.5px] border-ink">
-            {services.map((s, i) => (
-              <li key={s.slug} className="border-b border-line">
+          <ol data-reveal-stagger className="grid gap-5 lg:grid-cols-3">
+            {cases.map((c, i) => (
+              <li key={c.slug} className="group relative flex flex-col border-[1.5px] border-ink bg-bg p-6 md:p-8">
+                <div className="flex items-baseline justify-between font-mono text-xs text-muted uppercase">
+                  <span>Case 0{i + 1}</span>
+                  <span>{c.who}</span>
+                </div>
+                <p className="mt-6 font-mono text-xs tracking-wide text-muted uppercase">The problem</p>
+                <p className="mt-2 font-display text-2xl leading-[1.05] font-extrabold tracking-tight [font-stretch:80%] md:text-3xl">
+                  {c.problem}
+                </p>
+                <span aria-hidden="true" className="my-6 block h-[1.5px] w-full origin-left bg-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100 md:scale-x-[0.25]" />
+                <p className="font-mono text-xs tracking-wide text-accent-text uppercase">The fix</p>
+                <p className="mt-2 text-ink-2">{c.fix}</p>
                 <Link
-                  href={s.href}
-                  className="group grid items-baseline gap-x-8 gap-y-2 py-7 no-underline md:grid-cols-12 md:py-9"
+                  href={`/work/${c.slug}`}
+                  className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-ink no-underline after:absolute after:inset-0"
                 >
-                  <span className="font-mono text-sm text-muted transition-colors group-hover:text-accent-text md:col-span-1">
-                    0{i + 1}
-                  </span>
-                  <span className="font-display text-3xl font-bold tracking-tight transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2 md:col-span-5 md:text-[2.75rem] md:leading-none">
-                    {s.name}
-                  </span>
-                  <span className="flex items-center gap-5 md:col-span-4">
-                    <ServiceIllo
-                      slug={s.slug}
-                      className="hidden h-16 w-20 shrink-0 text-ink transition-colors duration-300 group-hover:text-accent-text sm:block"
-                    />
-                    <span className="text-ink-2">{s.short}</span>
-                  </span>
-                  <span className="flex items-center justify-between gap-4 text-sm text-muted md:col-span-2 md:justify-end">
-                    {s.timeline}
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-5 text-ink transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-45 group-hover:text-accent-text"
-                    />
-                  </span>
+                  <span className="link-draw">Read the case study</span>
+                  <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-500 group-hover:rotate-45" />
                 </Link>
               </li>
             ))}
@@ -181,75 +227,76 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* How I work, as large numbered rows */}
+      <section aria-labelledby="strengths-title" className="py-20 md:py-28">
+        <Container>
+          <SectionHead
+            id="strengths-title"
+            eyebrow="How I work"
+            title={
+              <>
+                From the first call <em>to the fix in use</em>
+              </>
+            }
+            intro="One person from the conversation to production, so nothing important gets lost between the person with the problem and the code."
+            link={{ href: "/engineering", label: "Stack and engineering notes" }}
+          />
+          <ol data-reveal-stagger className="border-t-[1.5px] border-ink">
+            {strengths.map((s, i) => (
+              <li
+                key={s.name}
+                className="group grid items-baseline gap-x-8 gap-y-2 border-b border-line py-7 md:grid-cols-12 md:py-9"
+              >
+                <span className="font-mono text-sm text-muted transition-colors group-hover:text-accent-text md:col-span-1">
+                  0{i + 1}
+                </span>
+                <span className="font-display text-3xl font-bold tracking-tight transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2 md:col-span-5 md:text-[2.75rem] md:leading-none">
+                  {s.name}
+                </span>
+                <span className="text-ink-2 md:col-span-4">{s.text}</span>
+                <span className="font-mono text-xs text-muted md:col-span-2 md:text-right">{s.tools}</span>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
       {/* Statement that lights up as you scroll */}
-      <section aria-label="How I work with clients" className="relative overflow-hidden bg-surface-2/60 py-24 md:py-36">
-        <Star data-spin className="pointer-events-none absolute -right-24 -bottom-24 size-[22rem] text-accent md:-right-16 md:size-[30rem]" />
+      <section aria-label="What I care about" className="relative overflow-hidden bg-surface-2/60 py-24 md:py-36">
         <Container className="relative">
           <ScrubWords
             className="max-w-5xl font-display text-[2rem] leading-[1.08] font-bold tracking-tight md:text-6xl"
-            text="Fixed quotes in writing. Code, domain and hosting in your name. A reply within one working day. Websites that load fast on an ordinary phone."
+            text="Most software problems are business problems in disguise. My job is to find the real one, build the smallest thing that fixes it, and stay until people actually use it."
           />
         </Container>
       </section>
 
-      {/* Process with a progress line */}
-      <section aria-labelledby="process-title" className="py-20 md:py-28">
-        <Container>
-          <SectionHead
-            id="process-title"
-            eyebrow="How a project runs"
-            title={
-              <>
-                From first call to launch in <em>two to four weeks</em>
-              </>
-            }
-            intro="A typical website follows these four steps. Web apps take longer, and I'll tell you how long up front."
-          />
-          <div className="relative">
-            <div aria-hidden="true" className="absolute top-0 left-0 hidden h-[2px] w-full bg-line lg:block" />
-            <div aria-hidden="true" data-progress className="absolute top-0 left-0 hidden h-[2px] w-full bg-accent lg:block" />
-            <ol data-reveal-stagger className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-              {process.map((s, i) => (
-                <li key={s.step} className="relative border-t-2 border-line pt-6 lg:border-t-0 lg:pt-8">
-                  {i < process.length - 1 && (
-                    <StepArrow className="absolute top-10 right-2 hidden w-24 text-muted lg:block xl:right-6" />
-                  )}
-                  <span className="font-display text-6xl font-bold text-accent-text">{i + 1}</span>
-                  <h3 className="mt-4 text-2xl">{s.step}</h3>
-                  <p className="mt-1 text-sm font-semibold text-muted">{s.time}</p>
-                  <p className="mt-3 text-ink-2">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </section>
-
-      {/* For hiring managers: inverted block */}
-      <section aria-labelledby="hiring-title" className="relative overflow-hidden bg-ink py-20 text-bg md:py-28">
+      {/* For hiring managers: solid blue panel, the one loud block on the page */}
+      <section aria-labelledby="hiring-title" className="relative overflow-hidden bg-accent py-20 text-accent-ink md:py-28">
         <span
           aria-hidden="true"
           data-parallax="0.3"
-          className="pointer-events-none absolute -top-10 right-[-2rem] font-display text-[14rem] leading-none font-extrabold text-transparent [-webkit-text-stroke:1.5px_rgb(255_106_61/0.35)] select-none md:text-[22rem]"
+          className="pointer-events-none absolute -top-10 right-[-2rem] display-x text-[14rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.35)] select-none md:text-[22rem]"
         >
           &lt;/&gt;
         </span>
         <Container className="grid gap-12 md:grid-cols-12 md:gap-10">
           <div data-reveal className="md:col-span-6">
-            <p className="text-sm font-semibold text-accent">For hiring managers and founders</p>
-            <h2 id="hiring-title" className="mt-5 text-4xl text-bg md:text-6xl">
-              Looking for a <em>full-stack</em> engineer?
+            <p className="font-mono text-xs tracking-wide uppercase text-accent-ink/80">For hiring managers and founders</p>
+            <h2 id="hiring-title" className="mt-5 text-5xl text-accent-ink md:text-7xl">
+              Hiring a <em className="!text-accent-ink">forward deployed engineer</em>?
             </h2>
           </div>
           <div data-reveal className="md:col-span-6 md:pt-10">
-            <p className="text-lg text-bg/80">
-              I work across the stack: React and Next.js front ends, Node.js and FastAPI services, PostgreSQL, and LLM
-              features with retrieval. I&rsquo;m studying for a {site.education.degree} at {site.education.school} (
-              {site.education.period}).
+            <p className="text-lg text-accent-ink/85">
+              Since 2023 I&rsquo;ve shipped 20+ production products for real businesses, usually as the only engineer
+              in the room with the owner. I&rsquo;ve also run my own ventures, so scoping, demos and the follow-up are
+              part of the job to me, not a distraction from it. Final year of a {site.education.degree}, available for
+              full-time remote work.
             </p>
             <ul className="mt-7 flex flex-wrap gap-2" aria-label="Technologies">
               {engineeringStack.map((t) => (
-                <li key={t} className="rounded-md border border-bg/25 px-3 py-1.5 text-sm text-bg/85">
+                <li key={t} className="rounded-md border border-white/35 px-3 py-1.5 text-sm text-accent-ink">
                   {t}
                 </li>
               ))}
@@ -259,20 +306,20 @@ export default function HomePage() {
                 href={site.resumePdf}
                 event="resume_download"
                 download
-                className="btn bg-bg text-ink hover:text-accent-ink"
+                className="btn bg-white text-black hover:text-black"
               >
                 <Download aria-hidden="true" className="size-4" /> Download resume
               </TrackedLink>
               <ButtonLink
                 href={site.social.github}
                 variant="secondary"
-                className="border-bg/60 text-bg hover:border-accent"
+                className="border-white/70 text-accent-ink hover:border-white"
               >
                 GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
               </ButtonLink>
               <Link
                 href="/engineering"
-                className="inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-bg no-underline"
+                className="inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-accent-ink no-underline"
               >
                 <span className="link-draw">Engineering notes</span> <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
@@ -280,8 +327,6 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
-
-      <Squiggle className="h-6 w-full text-line-strong" />
 
       {/* Writing */}
       <section aria-labelledby="writing-title" className="py-20 md:py-28">
@@ -291,7 +336,7 @@ export default function HomePage() {
             eyebrow="Writing"
             title={
               <>
-                Notes on websites, <em>speed and cost</em>
+                Notes on building <em>for the web</em>
               </>
             }
             link={{ href: "/writing", label: "All articles" }}
@@ -330,32 +375,40 @@ export default function HomePage() {
         aria-labelledby="cta-title"
         className="relative overflow-hidden border-t-[1.5px] border-ink pt-20 pb-24 md:pt-28 md:pb-32"
       >
-        <Contours
-          seed={3}
-          rings={10}
-          className="pointer-events-none absolute -bottom-72 -left-60 size-[44rem] text-line-strong opacity-60"
-        />
-        <Sparkle className="spin-slow pointer-events-none absolute top-16 right-[12%] size-8 text-accent md:size-12" />
-        <Sparkle className="pointer-events-none absolute top-40 right-[6%] size-4 text-ink md:size-5" />
         <Container className="relative">
-          <p data-reveal className="eyebrow">Have a project in mind?</p>
-          <h2 id="cta-title" data-reveal className="mt-6 text-[3.25rem] leading-[0.92] sm:text-7xl md:text-[8rem]">
-            Let&rsquo;s build <em className="text-accent-text">something good.</em>
-          </h2>
+          <p data-reveal className="eyebrow">Hiring for a remote role?</p>
+          <KineticText
+            as="h2"
+            id="cta-title"
+            label="Let’s talk"
+            lines={["Let’s", "talk"]}
+            className="display-x mt-6 text-ink select-none"
+            lineClassName="text-[34vw] md:text-[min(21vw,16rem)] md:even:pl-[min(30vw,22rem)] even:text-accent"
+          />
           <div data-reveal className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-center md:justify-between">
             <p className="max-w-md text-lg text-ink-2">
-              Tell me what you need. I&rsquo;ll reply with honest advice, a rough timeline and a price range.{" "}
+              Send me the role and the problem your customers keep hitting. I&rsquo;ll tell you how I&rsquo;d start on it.{" "}
               {site.responseTime}
             </p>
             <div className="relative flex flex-wrap items-center gap-3">
-              <CurlyArrow className="pointer-events-none absolute -top-28 -left-36 hidden w-36 text-accent md:block" />
               <Magnetic>
-                <TrackedLink href={whatsappLink()} event="whatsapp_click" variant="primary" className="min-h-14 px-7 text-base">
-                  <MessageCircle aria-hidden="true" className="size-5" /> WhatsApp me
+                <TrackedLink
+                  href={mailtoLink("Role at ")}
+                  event="email_click"
+                  variant="primary"
+                  className="min-h-14 px-7 text-base"
+                >
+                  <Mail aria-hidden="true" className="size-5" /> Email me
                 </TrackedLink>
               </Magnetic>
-              <TrackedLink href={mailtoLink()} event="email_click" variant="secondary" className="min-h-14 px-7 text-base">
-                <Mail aria-hidden="true" className="size-5" /> Email me
+              <TrackedLink
+                href={site.resumePdf}
+                event="resume_download"
+                download
+                variant="secondary"
+                className="min-h-14 px-7 text-base"
+              >
+                <Download aria-hidden="true" className="size-5" /> Resume
               </TrackedLink>
             </div>
           </div>

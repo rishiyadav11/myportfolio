@@ -16,8 +16,16 @@ const items = (...names: string[]): StackItem[] => names.map((name) => ({ name, 
 // Skills from the brief and from Rishi's resume PDF. TODO: Rishi to confirm list and add years.
 export const stack: StackGroup[] = [
   {
+    area: "With customers",
+    items: items("Discovery calls", "Written scopes", "Demos", "Onboarding", "Support and follow-up"),
+  },
+  {
     area: "Frontend",
-    items: items("TypeScript", "React", "Next.js", "Tailwind CSS", "React Native", "GSAP", "Framer Motion"),
+    items: items("TypeScript", "React", "Next.js", "Tailwind CSS", "React Native"),
+  },
+  {
+    area: "Design & motion",
+    items: items("Figma", "Design tokens", "GSAP", "Framer Motion", "Three.js", "Canvas"),
   },
   {
     area: "Backend",
@@ -145,4 +153,5 @@ export const repos: Repo[] = [
  * TODO: Rishi to confirm. The resume says "Open to full-time roles and freelance projects".
  * Set to null to hide the line.
  */
-export const openTo: string | null = "Open to full-time and contract roles in full-stack and AI engineering.";
+export const openTo: string | null =
+  "Open to full-time remote roles: forward deployed engineer, solutions engineer or full-stack product engineer.";

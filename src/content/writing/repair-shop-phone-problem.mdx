@@ -1,0 +1,55 @@
+{/* TODO: Rishi to add real details before sharing widely: roughly how many calls a day before, what staff said after, any number you can stand behind. Don't add numbers you can't back up. */}
+
+When I first sat down with the team at Happy Laptops, nobody asked me for a repair tracking app. They asked for a better website.
+
+But every time I was in the shop, the phone rang. Same question, again and again: *is my laptop ready yet?* Someone at the counter would put the call on hold, walk to the back, find the machine, ask the technician, walk back and answer. Then the phone rang again.
+
+The website wasn't the problem. The phone was.
+
+## The request vs the problem
+
+This is the thing I keep relearning. The request is what someone thinks will help. The problem is what's actually eating their day. They overlap, but they're rarely the same.
+
+A nicer website would have looked good and changed nothing at the counter. Customers weren't calling because they couldn't find the shop's address. They were calling because they had no other way to find out what was happening to their laptop.
+
+So the real question became: how does a customer find out the status of their repair without talking to a person?
+
+## What I considered first
+
+My first idea was automatic messages. Send a WhatsApp or SMS when the status changes. Customers already live on WhatsApp, so it felt obvious.
+
+I dropped it for a few reasons:
+
+- It depends on staff updating the status at exactly the right moment, every time. In a busy workshop, that won't happen.
+- Messaging APIs cost money per message and need approved templates. For a small shop that's friction before anything is even working.
+- A message tells you the status once. People still call later to double-check.
+
+What customers wanted wasn't a notification. It was a place they could look whenever they felt anxious about their laptop.
+
+## What we built
+
+The fix was deliberately boring:
+
+1. **Every device that comes in gets a ticket number**, printed on a job slip with a barcode. The customer takes the slip home.
+2. **A public status page** where you type the ticket number and see where your repair is. No login and no app to install.
+3. **A staff side for the workshop**, built as an installable web app. Staff add it to their phone's home screen like an app, but there's nothing to download from an app store and nothing to update.
+
+The barcode matters more than it sounds. Staff scan it instead of typing a long number, which makes updating a status quick enough that people actually do it.
+
+## Why a web app and not a "real" app
+
+People always ask this. A native app would mean two app stores, review delays and convincing customers to install something for a single repair. Nobody installs an app to check on one laptop.
+
+The web gives you a link that works on any phone. For the staff side, a home-screen web app gets you almost everything a native app would, for one codebase I can fix in an afternoon.
+
+## What I'd do differently
+
+I'd measure the starting point properly. I know the phone was a constant interruption because I watched it happen, but I didn't count the calls before we launched. That means I can describe the problem better than I can prove the result. Next time, I'll write the "before" number down on day one.
+
+I'd also print the status page's address in larger type on the slip. It turns out the most important UI in this whole project is a piece of paper.
+
+## The general lesson
+
+If you're building for a business, spend your first hour watching rather than asking. Notice what interrupts people. The thing that keeps interrupting them is usually worth more than anything on their wishlist.
+
+You can see the project in the [repair tracker case study](/work/happy-laptops-repair).

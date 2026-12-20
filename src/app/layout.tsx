@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Archivo, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Header } from "@/components/Header";
@@ -7,21 +7,13 @@ import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ScrollMotion } from "@/components/motion/ScrollMotion";
 
-// Display: characterful grotesk for big, tight headlines.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Display: one variable grotesk with a width axis (62–125). Headlines run condensed and heavy;
+// accent words (<em>) run wide and light; the kinetic type animates between the two.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
-  axes: ["opsz"],
-});
-
-// Accent: serif italic for one or two words per heading (<em>).
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  display: "swap",
+  axes: ["wdth"],
 });
 
 // Body: warm, readable grotesk.
@@ -43,11 +35,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Rishi Yadav: Full-Stack Developer & Web Consultant, Narnaul, Haryana",
+    default: "Rishi Yadav: Forward Deployed Engineer",
     template: "%s | Rishi Yadav",
   },
   description:
-    "Rishi Yadav is a full-stack developer and web consultant in Narnaul, Haryana, building fast websites and web apps for clinics, institutes and businesses across India.",
+    "Rishi Yadav is a forward deployed engineer: he works directly with the people who have a business problem, scopes what will help, and ships it in React, Next.js, Node.js and Postgres. Open to remote roles.",
   applicationName: "Rishi Yadav",
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -65,8 +57,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3efe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#12110f" },
+    { media: "(prefers-color-scheme: light)", color: "#ecebe6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
   ],
 };
 
@@ -78,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${instrument.variable} ${hanken.variable} ${jetbrains.variable} antialiased`}
+      className={`${archivo.variable} ${hanken.variable} ${jetbrains.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

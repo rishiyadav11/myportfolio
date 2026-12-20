@@ -1,0 +1,43 @@
+{/* TODO: Rishi to check every technical detail below against the real ReviewBoost code, and add one real example reply (anonymised) if you can. */}
+
+Local businesses know their Google reviews matter. Ask any clinic, café or shop owner and they'll tell you. Then ask when they last replied to one.
+
+That gap is why I built [ReviewBoost AI](/work/reviewboost-ai). The owners weren't lazy. Replying well takes time they don't have, and replying badly is worse than not replying at all.
+
+## The obvious version doesn't work
+
+The obvious version is: take the review, send it to a language model, post whatever comes back.
+
+That version takes an afternoon to build. The replies are polite, grammatical and completely forgettable: *"Thank you for your kind words! We look forward to serving you again."* Every business sounded the same. Customers can smell a template, and a page full of identical replies makes a business look like it isn't really listening.
+
+The model wasn't the problem. It had nothing to say because it knew nothing about the business.
+
+## Give the model something real to say
+
+The fix was retrieval. Each business has its own small knowledge base: its services, hours, location, the things it's proud of and the tone it wants to use. When a review comes in, the system pulls the relevant pieces and hands them to the model with the review.
+
+So when someone praises the evening yoga batch, the reply can mention the evening batch. When someone complains about parking, the reply can say where the second parking entrance is, if the business has told us there is one.
+
+This doesn't need a fine-tuned model for every customer. The business's details stay in a store the owner can edit. If they change their timings, the next reply knows.
+
+The stack is a FastAPI service, a Qdrant vector store for retrieval, an open-weight Llama 3 model, and a Next.js dashboard on top.
+
+## The part I wouldn't compromise on
+
+Nothing gets posted without a person approving it.
+
+That was a deliberate trade. Full automation would be easier to sell, because "replies to all your reviews automatically" sounds great on a landing page. But one wrong reply to an angry customer can undo a lot of goodwill. Models occasionally make things up, misread sarcasm or answer a complaint too cheerfully.
+
+So the dashboard shows each drafted reply next to the review. The owner can approve it, edit it or throw it away. Most of the time they approve with a tap. That's still far faster than writing from scratch, and the owner stays the voice of their own business.
+
+## Tradeoffs I accepted
+
+- **Retrieval adds latency** and another service to run. A draft takes a little longer, but a review reply isn't a chat, so nobody's waiting on it.
+- **The approval step means it isn't fully hands-off.** I think that's a feature, but it does mean the product only works if the owner opens the dashboard.
+- **The knowledge base needs filling in.** A thin profile gives thin replies. Onboarding matters as much as the model does.
+
+## What I took from it
+
+Most "AI products" are really workflow products with a model in the middle. The model was the easy part. The hard parts were working out what context it needed, where a human had to stay in the loop, and how to make approving a reply quicker than ignoring it.
+
+That's the kind of problem I like: part software, part understanding how a real business actually runs.

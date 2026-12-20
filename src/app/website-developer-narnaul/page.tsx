@@ -229,7 +229,7 @@ export default function NarnaulPage() {
 
       <LocalPageLinks current={PATH} />
 
-      <CTASection
+      <CTASection audience="client"
         title="Let's meet and talk about your website"
         text="Tell me what your business does and when you're free. I'll come over, listen, and tell you honestly what you need."
         whatsappMessage={WHATSAPP}

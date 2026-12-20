@@ -61,7 +61,7 @@ const descriptions: Record<string, string> = {
 };
 
 const describe = (p: Project) =>
-  descriptions[p.slug] ?? `${p.client} case study by Rishi Yadav, full-stack developer. ${p.summary}`;
+  descriptions[p.slug] ?? `${p.client} case study by Rishi Yadav, forward deployed engineer. ${p.summary}`;
 
 const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 
@@ -118,8 +118,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             />
             <div className="grid gap-8 md:grid-cols-12 md:items-end md:gap-8">
               <div className="md:col-span-8">
-                <p className="eyebrow mb-4">Case study · {p.industry}</p>
-                <h1 className="text-4xl md:text-5xl">{p.client}</h1>
+                <p className="mb-4 flex flex-wrap gap-x-4 font-mono text-xs tracking-wide text-muted uppercase">
+                  <span className="text-accent-text">
+                    <span aria-hidden="true" className="blink mr-2 inline-block size-1.5 rounded-full bg-accent align-middle" />
+                    Case study
+                  </span>
+                  <span>{p.industry}</span>
+                  <span>{p.year}</span>
+                </p>
+                <h1 className="display-x text-[clamp(3.5rem,13vw,11rem)] text-balance">{p.client}</h1>
                 <p className="mt-5 max-w-2xl text-lg text-ink-2 md:text-xl">{p.summary}</p>
               </div>
               <div className="flex flex-col items-start gap-2 md:col-span-4 md:items-end">
@@ -269,11 +276,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </Container>
       </nav>
 
-      <CTASection
-        title="Need something similar?"
-        text={`Tell me what your ${p.industry === "SaaS & AI" ? "product" : "business"} needs. I'll reply with honest advice, a rough timeline and a price range.`}
-        whatsappMessage={`Hi Rishi, I saw the ${p.client} case study on your website and would like something similar.`}
-      />
+      <CTASection />
     </>
   );
 }

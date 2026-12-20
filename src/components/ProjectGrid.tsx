@@ -16,7 +16,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 
 /**
  * /work index: industry filter + editorial list.
- * Desktop (fine pointer, >=1024px): the row in the middle of the screen (or the one
+ * Tablet and desktop (fine pointer, >=768px): the row in the middle of the screen (or the one
  * hovered/focused) drives a sticky preview panel, so screenshots change as you scroll. Touch and small screens: the screenshot
  * is shown inline in each row. Every project is rendered in the server HTML; the
  * filter only toggles the `hidden` attribute.
@@ -84,8 +84,8 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
           : `${visible.length} of ${projects.length} case studies · ${filter}`}
       </p>
 
-      <div className="mt-6 lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16">
-        <ol ref={listRef} className="border-t-[1.5px] border-ink lg:col-span-7 lg:pointer-coarse:col-span-12">
+      <div className="mt-6 md:grid md:grid-cols-12 md:items-start md:gap-8 lg:gap-12 xl:gap-16">
+        <ol ref={listRef} className="border-t-[1.5px] border-ink md:col-span-7 md:pointer-coarse:col-span-12">
           {projects.map((p) => {
             const shown = visible.includes(p);
             const isActive = active?.slug === p.slug;
@@ -98,10 +98,10 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
                 hidden={!shown}
                 data-active={isActive}
                 onMouseEnter={() => setActiveSlug(p.slug)}
-                className="group relative border-b border-line before:absolute before:-bottom-px before:left-0 before:h-px before:w-0 before:bg-accent before:transition-[width] before:duration-300 lg:data-[active=true]:before:w-full"
+                className="group relative border-b border-line before:absolute before:-bottom-px before:left-0 before:h-px before:w-0 before:bg-accent before:transition-[width] before:duration-300 md:data-[active=true]:before:w-full"
               >
                 <article className="py-8 md:py-10">
-                  <div data-reveal className="mb-6 lg:hidden lg:pointer-coarse:block">
+                  <div data-reveal className="mb-6 md:hidden md:pointer-coarse:block">
                     <ScreenshotFrame
                       src={p.screenshots.desktop}
                       alt={p.screenshots.desktopAlt}
@@ -112,12 +112,12 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
                   <div className="flex gap-4 sm:gap-8">
                     <span
                       aria-hidden="true"
-                      className="hidden pt-2 font-mono text-sm text-muted tabular-nums sm:block lg:group-data-[active=true]:text-accent-text"
+                      className="hidden pt-2 font-mono text-sm text-muted tabular-nums sm:block md:group-data-[active=true]:text-accent-text"
                     >
                       {String(n).padStart(2, "0")}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-3xl leading-tight transition-colors duration-150 md:text-4xl lg:group-data-[active=true]:text-accent-text">
+                      <h2 className="text-3xl leading-tight transition-colors duration-150 md:text-4xl md:group-data-[active=true]:text-accent-text">
                         <Link
                           href={`/work/${p.slug}`}
                           onFocus={() => setActiveSlug(p.slug)}
@@ -160,8 +160,8 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
           })}
         </ol>
 
-        <div className="hidden lg:col-span-5 lg:block lg:pointer-coarse:hidden">
-          <div className="sticky top-28 pt-8">
+        <div className="hidden self-stretch md:col-span-5 md:block md:pointer-coarse:hidden">
+          <div className="sticky top-24 pt-8 pb-12">
             <div className="mb-5 flex items-end justify-between" aria-hidden="true">
               <span className="font-display text-7xl leading-none font-extrabold tracking-tighter tabular-nums">
                 {String(active ? visible.indexOf(active) + 1 : 0).padStart(2, "0")}
@@ -190,7 +190,7 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
                         alt={on ? p.screenshots.desktopAlt : ""}
                         aria-hidden={!on}
                         fill
-                        sizes="(min-width: 1200px) 480px, 40vw"
+                        sizes="(min-width: 1200px) 480px, 42vw"
                         className={`object-cover object-top transition-[clip-path,scale] duration-700 ease-[var(--ease-out-expo)] ${
                           on ? "z-10 scale-100 [clip-path:inset(0_0_0_0)]" : "z-0 scale-105 [clip-path:inset(100%_0_0_0)]"
                         }`}

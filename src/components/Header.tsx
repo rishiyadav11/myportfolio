@@ -42,7 +42,7 @@ export function Header() {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Link href="/contact" className={buttonClass("primary", "hidden min-h-11 py-2 lg:inline-flex")}>
-            Let&rsquo;s talk
+            Get in touch
           </Link>
           <MobileMenu />
         </div>

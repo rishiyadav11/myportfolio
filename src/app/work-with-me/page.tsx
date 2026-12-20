@@ -266,7 +266,7 @@ export default function WorkWithMePage() {
         </div>
       </Section>
 
-      <CTASection
+      <CTASection audience="client"
         title="Tell me about your business"
         text="Send a few lines about what you do and what isn't working. I'll reply with honest advice, a rough timeline and the next step."
         whatsappMessage="Hi Rishi, I saw your services page and would like to discuss a project."

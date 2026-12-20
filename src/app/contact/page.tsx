@@ -1,7 +1,7 @@
 import { Calendar, Clock, Mail, MapPin, MessageCircle, Phone, Reply } from "lucide-react";
 import { mailtoLink, site, telLink, whatsappLink } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageMast } from "@/components/PageMast";
 import { ContactForm } from "@/components/ContactForm";
 import { Container } from "@/components/Container";
 import { TrackedLink } from "@/components/TrackedLink";
@@ -9,7 +9,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Tell me about your website, web app or audit. Use the form, email or WhatsApp Rishi Yadav in Narnaul, Haryana. I reply within one working day.",
+    "Hiring, or have a problem worth solving? Email, WhatsApp or use the form to reach Rishi Yadav, forward deployed engineer. I reply within one working day.",
   path: "/contact",
 });
 
@@ -18,16 +18,19 @@ const linkClass =
 
 export default function ContactPage() {
   return (
-    <Container className="pt-10 pb-16 md:pt-16 md:pb-24">
-      <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
-      <header className="max-w-2xl">
-        <p className="eyebrow mb-3">Contact</p>
-        <h1 className="text-4xl md:text-5xl">Let’s talk about your project</h1>
-        <p className="mt-5 text-lg text-ink-2">
-          Tell me what you need, even if it’s rough. I’ll reply with honest advice, a rough
-          timeline and a price range. No sales calls, no pressure.
-        </p>
-      </header>
+    <>
+    <PageMast
+      word="Hello"
+      meta={["Contact", site.responseTime, site.workingHours]}
+      crumbs={[{ name: "Contact", path: "/contact" }]}
+      title={
+        <>
+          Tell me about the role, <em>or the problem</em>
+        </>
+      }
+      intro="Hiring for a forward deployed or full-stack role? Send me the job and what your customers keep hitting. Got a business problem instead? Describe it, even if it's rough."
+    />
+    <Container className="pb-16 md:pb-24">
 
       <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-10">
         <section aria-labelledby="form-title" className="md:col-span-7">
@@ -110,5 +113,6 @@ export default function ContactPage() {
         </aside>
       </div>
     </Container>
+    </>
   );
 }

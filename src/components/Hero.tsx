@@ -1,112 +1,93 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, Download } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "./Container";
-import { PathSplit } from "./PathSplit";
-import { Contours, RotatingBadge, Scribble } from "./graphics";
+import { KineticText } from "./motion/KineticText";
+import { RotatingWord } from "./motion/RotatingWord";
+import { TrackedLink } from "./TrackedLink";
 
 /*
- * Home hero. Headline alternatives in the same plain tone (pick one later if wanted):
- *   1. "I'm Rishi Yadav. I design and build websites that bring in enquiries, and web apps that save your team time."
- *   2. "I'm Rishi Yadav. Clear, fast websites and dependable web apps for businesses that are ready to grow."
+ * Home hero. The name is the graphic: full-width condensed capitals whose letters swell
+ * as the cursor passes. Under it, one sentence with a verb that decodes itself in a loop,
+ * walking through how a forward deployed engineer works: scope, build, ship, support.
  */
-
-type Segment = { words: string[]; em?: boolean; muted?: boolean };
-
-const headline: Segment[] = [
-  { words: ["I’m", "Rishi", "Yadav."], muted: true },
-  { words: ["I", "build"] },
-  { words: ["fast,", "reliable"], em: true },
-  { words: ["websites", "and", "web", "apps", "for", "growing", "businesses."] },
-];
-
-/** Each word sits in a mask and rises in on load (CSS only, so it paints without waiting for JS). */
-function RisingHeadline() {
-  let i = 0;
-  return (
-    <>
-      {headline.map((seg, s) => {
-        const words = seg.words.map((w, k) => (
-          <span key={k}>
-            <span className="rise">
-              <span style={{ "--i": i++ } as React.CSSProperties}>{w}</span>
-            </span>{" "}
-          </span>
-        ));
-        if (seg.em)
-          return [
-            <em key={s} className="relative inline-block whitespace-nowrap text-accent-text">
-              {words}
-              <Scribble className="absolute -bottom-[0.08em] left-0 h-[0.22em] w-[92%] text-accent" />
-            </em>,
-            " ",
-          ];
-        if (seg.muted) return <span key={s} className="text-muted">{words}</span>;
-        return <span key={s}>{words}</span>;
-      })}
-    </>
-  );
-}
-
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      <Contours
-        seed={11}
-        rings={11}
-        className="pointer-events-none absolute -top-40 -right-56 size-[46rem] text-line-strong opacity-45 md:-top-24 md:-right-40 md:size-[60rem]"
-      />
-      <Container className="relative pt-10 pb-14 sm:pt-14 md:pt-8 md:pb-14 xl:pt-10">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-8">
-            <p className="eyebrow fade-in">
-              {site.role} · {site.location.locality}, {site.location.region}
-            </p>
-            <h1
-              id="hero-title"
-              className="mt-6 text-[2.6rem] leading-[0.98] sm:text-6xl md:mt-6 md:text-[4.25rem] xl:text-[4.6rem]"
-            >
-              <RisingHeadline />
-            </h1>
-            <p
-              className="fade-in mt-7 max-w-xl text-lg text-ink-2 md:mt-6"
-              style={{ "--d": "650ms" } as React.CSSProperties}
-            >
-              Full-stack developer and web consultant based in Narnaul, Haryana, working with clinics, institutes,
-              retailers and companies across Delhi NCR and India.
-            </p>
-            {site.availability && (
-              <p className="mt-5 inline-flex items-center gap-2 text-sm text-ink-2">
-                <span aria-hidden="true" className="size-2 rounded-full bg-success" />
-                {site.availability}
-              </p>
-            )}
-          </div>
-
-          <figure
-            className="fade-in relative hidden lg:col-span-4 lg:block"
-            style={{ "--d": "300ms" } as React.CSSProperties}
-          >
-            <div className="relative aspect-square overflow-hidden rounded-lg bg-surface-2">
-              <Image
-                data-parallax="0.12"
-                src={site.photo.src}
-                alt={site.photo.alt}
-                width={site.photo.width}
-                height={site.photo.height}
-                priority
-                sizes="(min-width: 1280px) 400px, 32vw"
-                className="h-[112%] w-full object-cover object-top"
-              />
-            </div>
-            <RotatingBadge className="absolute -top-8 -left-10 z-10 size-28 xl:size-32" />
-            <figcaption className="mt-3 flex items-center justify-between text-sm text-muted">
-              <span>Rishi Yadav</span>
-              <span>Narnaul, India</span>
-            </figcaption>
-          </figure>
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-6 md:pt-4">
+      <Container>
+        {/* Status strip */}
+        <div
+          className="fade-in flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b-[1.5px] border-ink pb-3 font-mono text-[0.7rem] tracking-wide text-ink-2 uppercase md:text-xs"
+          style={{ "--d": "60ms" } as React.CSSProperties}
+        >
+          <span>{site.role} / React · Next.js · TypeScript</span>
+          <span className="flex items-center gap-2">
+            <span aria-hidden="true" className="blink size-2 rounded-full bg-accent" />
+            {site.availability ?? "Based in India"}
+          </span>
         </div>
+      </Container>
 
-        <PathSplit className="fade-in mt-12 md:mt-8" />
+      {/* The name, edge to edge */}
+      <div className="relative px-3 pt-6 md:px-6 md:pt-8">
+        <KineticText
+          as="h1"
+          id="hero-title"
+          label="Rishi Yadav, forward deployed engineer"
+          lines={["Rishi", "Yadav"]}
+          className="display-x text-ink select-none"
+          lineClassName="text-[31vw] md:text-[min(23vw,30rem)] md:even:pl-[26vw] md:even:-mt-[0.5vw]"
+        />
+
+        {/* Photo card, tilted, tucked against the second line */}
+        <figure
+          className="fade-in absolute top-[3%] right-3 w-[24vw] max-w-56 rotate-[6deg] border-[1.5px] border-ink bg-surface p-1.5 shadow-[0_20px_40px_-18px_rgb(0_0_0/0.5)] md:top-auto md:right-auto md:bottom-[2%] md:left-6 md:w-[15vw] md:max-w-60 md:-rotate-[4deg]"
+          style={{ "--d": "900ms" } as React.CSSProperties}
+        >
+          <div className="aspect-[4/5] overflow-hidden bg-surface-2">
+            <Image
+              src={site.photo.src}
+              alt={site.photo.alt}
+              width={site.photo.width}
+              height={site.photo.height}
+              priority
+              sizes="(min-width: 768px) 15vw, 24vw"
+              className="size-full object-cover object-top grayscale-[35%]"
+            />
+          </div>
+          <figcaption className="flex justify-between pt-1.5 font-mono text-[0.6rem] text-muted uppercase md:text-[0.65rem]">
+            <span>Rishi</span>
+            <span>IST</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <Container className="relative pt-8 pb-14 md:pt-10 md:pb-20">
+        <div className="grid gap-8 md:grid-cols-12 md:items-end">
+          <p
+            className="fade-in font-display text-[2rem] leading-[1.02] font-extrabold tracking-tight [font-stretch:85%] sm:text-5xl md:col-span-8 md:text-[3.6rem]"
+            style={{ "--d": "700ms" } as React.CSSProperties}
+          >
+            I find the real problem behind the request, then{" "}
+            <RotatingWord
+              words={["scope", "build", "ship", "support"]}
+              className="inline-block min-w-[4.2ch] font-light text-accent-text [font-stretch:125%]"
+            />{" "}
+            the fix with the people who need it.
+          </p>
+          <div
+            className="fade-in flex flex-wrap gap-3 md:col-span-4 md:justify-end"
+            style={{ "--d": "850ms" } as React.CSSProperties}
+          >
+            <Link href="#work-title" className="btn btn-primary min-h-13 px-6">
+              See the work <ArrowDown aria-hidden="true" className="size-4" />
+            </Link>
+            <TrackedLink href={site.resumePdf} event="resume_download" download variant="secondary" className="min-h-13 px-6">
+              <Download aria-hidden="true" className="size-4" /> Resume
+            </TrackedLink>
+          </div>
+        </div>
       </Container>
     </section>
   );

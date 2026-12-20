@@ -20,8 +20,8 @@ export function AuthorBox() {
       <div>
         <p className="font-semibold text-ink">Written by {site.name}</p>
         <p className="mt-1 text-ink-2">
-          Full-stack developer and web consultant in Narnaul, Haryana. I build and audit websites
-          and web apps for businesses across India.
+          Forward deployed engineer from India. I work with the people who have the problem,
+          then build and ship the fix.
         </p>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <Link href="/about" className="inline-flex min-h-11 items-center text-accent-text underline">

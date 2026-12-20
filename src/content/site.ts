@@ -6,9 +6,9 @@
 export const site = {
   name: "Rishi Yadav",
   url: "https://rishiyadav.space",
-  role: "Full-stack developer & web consultant",
+  role: "Forward deployed engineer",
   shortBio:
-    "Full-stack developer and web consultant in Narnaul, Haryana. I build fast, reliable websites and web apps for growing businesses.",
+    "Forward deployed engineer in India. I sit with the people who have a business problem, work out what will actually help, and ship it. Open to remote roles.",
   location: {
     locality: "Narnaul",
     district: "Mahendragarh",
@@ -34,7 +34,7 @@ export const site = {
     src: "/rishi.jpeg",
     width: 1023,
     height: 1537,
-    alt: "Rishi Yadav, full-stack developer, Narnaul",
+    alt: "Rishi Yadav, forward deployed engineer",
   },
   social: {
     linkedin: "https://www.linkedin.com/in/rishiyadav11/",
@@ -51,23 +51,23 @@ export const site = {
   // TODO: years of experience and number of live projects. Hidden while null.
   yearsExperience: null as number | null,
   liveProjects: null as number | null,
-  // TODO: "Currently taking N projects for MONTH". Hidden while null.
-  availability: null as string | null,
+  // Shown under the home hero with a green dot. Set to null to hide.
+  availability: "Open to full-time remote roles" as string | null,
 } as const;
 
 export const whatsappLink = (
   message = "Hi Rishi, I found your website and would like to discuss a project.",
 ) => `https://wa.me/${site.phone.whatsapp}?text=${encodeURIComponent(message)}`;
 
-export const mailtoLink = (subject = "Project enquiry from rishiyadav.space") =>
+export const mailtoLink = (subject = "Hello from rishiyadav.space") =>
   `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const telLink = `tel:${site.phone.e164}`;
 
 export const nav = [
   { href: "/work", label: "Work" },
-  { href: "/work-with-me", label: "Services" },
   { href: "/engineering", label: "Engineering" },
+  { href: "/resume", label: "Resume" },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ] as const;

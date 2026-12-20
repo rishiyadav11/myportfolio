@@ -292,7 +292,7 @@ export default function DelhiPage() {
 
       <LocalPageLinks current={PATH} />
 
-      <CTASection
+      <CTASection audience="client"
         title="Tell me about your project"
         text="A few lines are enough: your company, what you need and any deadline. I'll reply with questions, a rough timeline and a suggested next step."
         whatsappMessage={WHATSAPP}

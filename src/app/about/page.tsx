@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Section } from "@/components/Section";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageMast } from "@/components/PageMast";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackedLink } from "@/components/TrackedLink";
 import { buttonClass } from "@/components/Button";
@@ -14,31 +14,31 @@ import { personSchema } from "@/lib/schema";
 export const metadata = pageMetadata({
   title: "About Rishi Yadav",
   description:
-    "Rishi Yadav is a full-stack developer and web consultant from Narnaul, Haryana. Who he is, what he builds for local businesses, and how he works with clients.",
+    "Rishi Yadav is a forward deployed engineer from India. He sits with the people who have a business problem, works out what will help, and ships it. Who he is, how he got here, and how he works.",
   path: "/about",
   type: "profile",
 });
 
 const values = [
   {
-    title: "Clear communication",
-    text: "You get a written scope before work starts, a private preview link while I build, and a reply within one working day. If something is technical, I explain what it means for your business, not how it works under the hood.",
+    title: "Listen before building",
+    text: "The first thing someone asks for is rarely the thing they need. I ask what their day looks like, where it goes wrong, and what they've already tried.",
   },
   {
-    title: "Speed",
-    text: "Two kinds. Pages that load quickly on a mid-range phone, and a build that doesn't drag on. A typical business website takes 2–4 weeks from the first call to launch.",
+    title: "Small, then useful",
+    text: "Get a working version in front of the real users early. It's cheaper to learn you were wrong in week one than in week six.",
   },
   {
-    title: "Honesty about scope",
-    text: "If you don't need a custom web app, I'll say so. If a request falls outside the quote, I tell you the cost before doing it. If I'm not the right person for the job, I'll tell you that too.",
+    title: "Own the outcome",
+    text: "I've run client projects and my own ventures end to end, from the first call to launch and the fixes after it. If it isn't being used, it isn't done.",
   },
 ];
 
-// TODO: Rishi to confirm and update "now" items every few months.
+// TODO: Rishi to update "now" items every few months.
 const now = [
-  { text: "Taking on new client websites and web apps.", href: "/work-with-me" },
-  { text: "Writing about website performance and what websites really cost.", href: "/writing" },
-  { text: `Finishing my B.Tech at ${site.education.school} (${site.education.period}).` },
+  { text: "Looking for a full-time remote role as a forward deployed engineer or solutions engineer.", href: "/resume" },
+  { text: "Writing up the problems I've worked on, and what I'd do differently.", href: "/writing" },
+  { text: `Finishing my ${site.education.degree} at ${site.education.school} (${site.education.period}).` },
 ];
 
 const socials = [
@@ -51,10 +51,20 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={personSchema()} />
-      <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
-        <Breadcrumbs items={[{ name: "About", path: "/about" }]} />
+      <PageMast
+        word="About"
+        meta={["Profile", site.location.label, "Open to remote"]}
+        crumbs={[{ name: "About", path: "/about" }]}
+        title={
+          <>
+            I fix the problem, <em>not just the ticket</em>
+          </>
+        }
+      />
+      <Container className="pt-12 pb-16 md:pt-16 md:pb-24">
         <div className="grid gap-10 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-5">
+            <div className="md:sticky md:top-24">
             <Image
               src={site.photo.src}
               alt={site.photo.alt}
@@ -62,43 +72,47 @@ export default function AboutPage() {
               height={site.photo.height}
               priority
               sizes="(min-width: 1200px) 440px, (min-width: 768px) 40vw, 100vw"
-              className="h-auto w-full max-w-md rounded-xl border border-line bg-surface-2"
+              className="h-auto w-full max-w-md -rotate-2 border-[1.5px] border-ink bg-surface p-1.5 shadow-[0_20px_40px_-18px_rgb(0_0_0/0.5)]"
             />
+            <p className="mt-4 font-mono text-xs tracking-wide text-muted uppercase">Rishi Yadav · {site.location.label}</p>
+            </div>
           </div>
           <div className="md:col-span-7">
-            <p className="eyebrow mb-3">About</p>
-            <h1 className="text-4xl md:text-5xl">I&apos;m Rishi Yadav. I build websites and web apps from Narnaul.</h1>
-            {/* TODO: Rishi to review this story. Facts used: based in Narnaul, B.Tech CSE (AI) at MDU
-                2023–2027, builds sites for local businesses (projects.ts) and ReviewBoost AI. */}
-            <div className="prose mt-6 text-lg">
+            {/* TODO: Rishi to review this story. Facts used are all from the resume PDF. */}
+            <p className="font-display text-3xl leading-[1.05] font-extrabold tracking-tight [font-stretch:80%] md:text-4xl">
+              I&apos;m Rishi Yadav. Almost everything I&apos;ve built started with someone telling me about a bad day.
+            </p>
+            <div className="prose mt-8 text-lg">
               <p>
-                I&apos;m a full-stack developer and web consultant based in Narnaul, in Haryana&apos;s Mahendragarh
-                district. I&apos;m studying for a B.Tech in Computer Science (AI) at {site.education.school}, and I
-                build websites and web apps for businesses here and across India.
+                A repair shop where
+                the phone never stopped ringing with &ldquo;is my laptop ready?&rdquo;. A gym where members, leads and
+                staff access lived in three different places. Owners who knew their Google reviews mattered and never
+                had an hour to reply.
               </p>
               <p>
-                Most of my client work is for local businesses: hospitals, coaching institutes, hotels, shops and gyms.
-                Their owners don&apos;t want a showpiece. They want a site that loads fast on an ordinary phone,
-                explains what they offer in plain words, and makes it easy to call or send a WhatsApp message.
-                That&apos;s what I build, with enquiries going straight to the people who answer them.
+                Since 2023 I&apos;ve shipped 20+ production products for businesses like these, usually as the only
+                engineer, sitting with the owner. That means I do the whole loop: work out what&apos;s really going
+                wrong, write down a scope we both agree on, build it in React, Next.js, Node.js and Postgres, and stay
+                around until people actually use it. The{" "}
+                <Link href="/work/happy-laptops-repair">repair tracker</Link> and{" "}
+                <Link href="/work/reviewboost-ai">ReviewBoost AI</Link> are good examples of how that goes.
               </p>
               <p>
-                I also build software with AI in it. <Link href="/work/reviewboost-ai">ReviewBoost AI</Link> drafts
-                replies to customer reviews using each business&apos;s own details, so the replies sound like the
-                business and not like a chatbot.
+                I&apos;ve also been on the other side of the table. I run Revonix Labs, which takes robotics and AI labs
+                into schools, so I&apos;ve pitched to principals, handled delivery and dealt with the follow-up myself.
+                That&apos;s taught me more about what customers actually need than any spec has.
               </p>
               <p>
-                Why this work? A good website is one of the cheapest ways for a small business to look as trustworthy
-                as it already is. Plenty of excellent local businesses are nearly invisible online. Fixing that is
-                useful, and I enjoy doing it properly.
+                I&apos;m in the final year of a {site.education.degree} at {site.education.school}, and I&apos;m looking
+                for a remote team that puts engineers in front of customers.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/work" className={buttonClass("primary")}>
                 See my work <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
-              <Link href="/engineering" className={buttonClass("secondary")}>
-                For recruiters
+              <Link href="/resume" className={buttonClass("secondary")}>
+                Resume
               </Link>
             </div>
           </div>
@@ -108,17 +122,18 @@ export default function AboutPage() {
       <Section
         id="values"
         eyebrow="How I work"
-        title="Three things you can hold me to"
-        className="border-t border-line bg-surface-2"
+        title="How I work on a team"
+        className="border-t-[1.5px] border-ink"
       >
-        <div className="grid gap-4 md:grid-cols-3">
-          {values.map((v) => (
-            <article key={v.title} className="rounded-xl border border-line bg-surface p-6">
-              <h3 className="text-xl">{v.title}</h3>
-              <p className="mt-3 text-ink-2">{v.text}</p>
-            </article>
+        <ol data-reveal-stagger className="border-t-[1.5px] border-ink">
+          {values.map((v, i) => (
+            <li key={v.title} className="grid gap-3 border-b border-line py-8 md:grid-cols-12 md:gap-8 md:py-10">
+              <span className="font-mono text-sm text-accent-text md:col-span-1">0{i + 1}</span>
+              <h3 className="text-3xl md:col-span-5 md:text-5xl">{v.title}</h3>
+              <p className="text-lg text-ink-2 md:col-span-6 md:pt-2">{v.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       <Section id="now" eyebrow="Now" title="What I'm working on now" className="border-t border-line">

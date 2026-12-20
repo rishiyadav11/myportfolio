@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Section } from "@/components/Section";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageMast } from "@/components/PageMast";
 import { ButtonLink } from "@/components/Button";
 import { TrackedLink } from "@/components/TrackedLink";
 import { PrivateWork } from "@/components/PrivateWork";
@@ -39,18 +39,21 @@ export default function EngineeringPage() {
 
   return (
     <>
-      <Container className="pt-10 pb-12 md:pt-14 md:pb-16">
-        <Breadcrumbs items={[{ name: "Engineering", path: "/engineering" }]} />
+      <PageMast
+        word="Stack"
+        meta={["For recruiters", "Full stack", "LLM features", "Public code"]}
+        crumbs={[{ name: "Engineering", path: "/engineering" }]}
+        title={
+          <>
+            The engineering behind <em>the fixes</em>
+          </>
+        }
+        intro="Forward deployed work means building the whole thing yourself: TypeScript front ends, Node.js and Python APIs, PostgreSQL, and LLM features grounded in the customer's own data. Below are the stack, architecture notes on real projects, and code you can read."
+      />
+      <Container className="pt-10 pb-12 md:pt-12 md:pb-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-8">
-            <p className="eyebrow mb-3">For recruiters and founders</p>
-            <h1 className="text-4xl md:text-5xl">Full-stack engineer working in Next.js, Node.js and applied AI</h1>
-            <p className="mt-5 max-w-2xl text-lg text-ink-2">
-              I build production websites and web apps end to end: TypeScript frontends, Node.js and Python APIs,
-              PostgreSQL, and LLM features grounded in real data. Below is the stack I use, how I think about a few
-              real projects, and code you can read.
-            </p>
-            {openTo && <p className="mt-4 font-semibold text-ink">{openTo}</p>}
+            {openTo && <p className="font-display text-2xl leading-tight font-extrabold [font-stretch:85%] md:text-3xl">{openTo}</p>}
             <div className="mt-8 flex flex-wrap gap-3">
               <TrackedLink href={site.resumePdf} event="resume_download" variant="primary" download>
                 <Download aria-hidden="true" className="size-4" />
@@ -72,7 +75,7 @@ export default function EngineeringPage() {
               </TrackedLink>
             </div>
           </div>
-          <dl className="grid content-start gap-5 rounded-xl border border-line bg-surface p-6 text-sm md:col-span-4">
+          <dl className="grid content-start gap-5 border-[1.5px] border-ink bg-surface p-6 text-sm md:col-span-4">
             <div>
               <dt className="eyebrow">Based in</dt>
               <dd className="mt-1 text-ink">{site.location.label}. Remote across India.</dd>
@@ -85,7 +88,7 @@ export default function EngineeringPage() {
             </div>
             <div>
               <dt className="eyebrow">Focus</dt>
-              <dd className="mt-1 text-ink">Full-stack TypeScript, APIs and databases, LLM integrations, web performance</dd>
+              <dd className="mt-1 text-ink">Customer-facing builds: full-stack TypeScript, APIs and databases, LLM integrations</dd>
             </div>
             <div>
               <dt className="eyebrow">Live work</dt>

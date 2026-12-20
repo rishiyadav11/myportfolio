@@ -43,11 +43,7 @@ export default async function PostPage({ params }: Props) {
       <ArticleLayout post={post}>
         <Content />
       </ArticleLayout>
-      <CTASection
-        title="Want me to look at your website?"
-        text="Send me your site's address and what's bothering you about it. I'll reply with honest advice and, if it helps, a fixed-price quote."
-        whatsappMessage={`Hi Rishi, I read "${post.title}" and would like to talk about my website.`}
-      />
+      <CTASection />
     </>
   );
 }

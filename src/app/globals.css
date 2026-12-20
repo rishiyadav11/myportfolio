@@ -5,74 +5,75 @@
    (bg-bg, text-ink, text-muted, border-line, bg-accent…) map to them.
    Light is default; dark follows the OS unless the toggle overrides it.
 
-   Palette: warm paper, near-black ink, one vermilion accent.
+   Palette: cool bone, true black, one electric blue. Poster-like:
+   two neutrals and a single loud colour, nothing in between.
    --accent is for fills and large shapes; --accent-text is the
    AA-safe version for small text on the page background.
    ------------------------------------------------------------------ */
 :root {
-  --bg: #f3efe6;
-  --surface: #fbf9f4;
-  --surface-2: #e9e4d8;
-  --ink: #141312;
-  --ink-2: #3a3734;
-  --muted: #6b665f;
-  --line: #d9d3c5;
-  --line-strong: #bdb5a4;
-  --accent: #e8491d;
-  --accent-hover: #d13d14;
-  --accent-ink: #141312;
-  --accent-text: #b5360d;
-  --accent-soft: #f6dccf;
+  --bg: #ecebe6;
+  --surface: #f6f5f1;
+  --surface-2: #e0ded6;
+  --ink: #0b0b0b;
+  --ink-2: #2e2e2b;
+  --muted: #64625c;
+  --line: #d3d1c8;
+  --line-strong: #a9a69b;
+  --accent: #2b3dff;
+  --accent-hover: #1f2fe0;
+  --accent-ink: #ffffff;
+  --accent-text: #2333e0;
+  --accent-soft: #dadcff;
   --success: #1e6b3f;
   --warning: #8a5a00;
   --danger: #b3261e;
-  --focus: #b5360d;
-  --shadow: 0 1px 0 rgb(20 19 18 / 0.04), 0 12px 32px -12px rgb(20 19 18 / 0.18);
+  --focus: #2333e0;
+  --shadow: 0 1px 0 rgb(11 11 11 / 0.04), 0 12px 32px -12px rgb(11 11 11 / 0.2);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #12110f;
-    --surface: #1b1a17;
-    --surface-2: #24221e;
-    --ink: #f1ece2;
-    --ink-2: #d6d0c4;
-    --muted: #a39d92;
-    --line: #2f2c27;
-    --line-strong: #47433b;
-    --accent: #ff6a3d;
-    --accent-hover: #ff8560;
-    --accent-ink: #12110f;
-    --accent-text: #ff8560;
-    --accent-soft: #3a1d12;
+    --bg: #0b0b0b;
+    --surface: #141414;
+    --surface-2: #1c1c1b;
+    --ink: #edece6;
+    --ink-2: #c9c8c1;
+    --muted: #8e8c85;
+    --line: #262625;
+    --line-strong: #3d3c39;
+    --accent: #4d5cff;
+    --accent-hover: #6b78ff;
+    --accent-ink: #ffffff;
+    --accent-text: #8c95ff;
+    --accent-soft: #161a4a;
     --success: #7fc8a3;
     --warning: #e2b55c;
     --danger: #f08a80;
-    --focus: #ff8560;
+    --focus: #8c95ff;
     --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #12110f;
-  --surface: #1b1a17;
-  --surface-2: #24221e;
-  --ink: #f1ece2;
-  --ink-2: #d6d0c4;
-  --muted: #a39d92;
-  --line: #2f2c27;
-  --line-strong: #47433b;
-  --accent: #ff6a3d;
-  --accent-hover: #ff8560;
-  --accent-ink: #12110f;
-  --accent-text: #ff8560;
-  --accent-soft: #3a1d12;
+  --bg: #0b0b0b;
+  --surface: #141414;
+  --surface-2: #1c1c1b;
+  --ink: #edece6;
+  --ink-2: #c9c8c1;
+  --muted: #8e8c85;
+  --line: #262625;
+  --line-strong: #3d3c39;
+  --accent: #4d5cff;
+  --accent-hover: #6b78ff;
+  --accent-ink: #ffffff;
+  --accent-text: #8c95ff;
+  --accent-soft: #161a4a;
   --success: #7fc8a3;
   --warning: #e2b55c;
   --danger: #f08a80;
-  --focus: #ff8560;
+  --focus: #8c95ff;
   --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
@@ -95,8 +96,7 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
 
-  --font-display: var(--font-bricolage), "Arial Narrow", system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
   --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -141,25 +141,29 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1;
+    font-weight: 800;
+    font-stretch: 78%;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
     color: var(--ink);
     text-wrap: balance;
   }
   h3 {
-    letter-spacing: -0.02em;
+    font-stretch: 90%;
+    letter-spacing: -0.015em;
     line-height: 1.1;
-    font-weight: 600;
+    font-weight: 700;
   }
-  /* Serif italic accent words inside headings: <em> */
+  /* Accent words inside headings (<em>): the same family, but wide and light, in blue.
+     The contrast with the condensed heavy headline is the whole typographic idea. */
   h1 em,
   h2 em,
   h3 em {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-style: normal;
+    font-stretch: 125%;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    color: var(--accent-text);
   }
   p {
     text-wrap: pretty;
@@ -347,8 +351,9 @@
     border-left: 3px solid var(--accent);
     padding-left: 1rem;
     color: var(--ink);
-    font-family: var(--font-serif);
-    font-style: italic;
+    font-family: var(--font-display);
+    font-stretch: 110%;
+    font-weight: 300;
     font-size: var(--text-xl);
   }
   .prose table {
@@ -481,8 +486,9 @@
 }
 
 @media print {
-  header,
-  footer,
+  /* Only the site chrome: the resume's own <header> inside <article> must still print. */
+  header:not(article header),
+  footer:not(article footer),
   .no-print {
     display: none !important;
   }
@@ -501,18 +507,59 @@
   }
 }
 
-/* Paper grain over the whole page: a tiny tiled SVG noise, very faint. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ------------------------------------------------------------------
+   Kinetic type. Huge condensed capitals; each letter is its own span
+   so the width axis (wdth) can be animated per letter.
+   ------------------------------------------------------------------ */
+html,
+body {
+  overflow-x: clip;
 }
-:root[data-theme="dark"] body::after {
-  opacity: 0.07;
+.display-x {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+}
+.kin-letter {
+  display: inline-block;
+  font-variation-settings: "wdth" var(--w, 70);
+  will-change: transform;
+}
+/* Letters land condensed after arriving stretched and from below. CSS, so it runs at first paint;
+   fill-mode "backwards" hands control back to the inline --w the pointer effect sets. */
+@media (prefers-reduced-motion: no-preference) {
+  .kin-in .kin-letter {
+    animation: kin-in 1.1s var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+  }
+  @keyframes kin-in {
+    from {
+      transform: translateY(70%) scaleY(1.4);
+      opacity: 0;
+      font-variation-settings: "wdth" 125;
+    }
+  }
+}
+
+/* Outlined text for marquee rows. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+/* Blinking status dot. */
+@media (prefers-reduced-motion: no-preference) {
+  .blink {
+    animation: blink 1.6s steps(2, jump-none) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
 }
 
 /* Hand-drawn underline draws in after the headline lands. */
@@ -559,4 +606,46 @@ body::after {
 }
 ::view-transition-new(root) {
   z-index: 1;
+}
+
+/* Articles: the opening paragraph reads as a lead, and a thin bar tracks reading progress. */
+.prose-lead > p:first-of-type {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  line-height: 1.25;
+  font-weight: 600;
+  font-stretch: 85%;
+  color: var(--color-ink);
+}
+.read-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes read-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-progress {
+    display: none;
+  }
+}
+@media print {
+  .read-progress {
+    display: none;
+  }
 }

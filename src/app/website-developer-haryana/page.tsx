@@ -228,7 +228,7 @@ export default function HaryanaPage() {
 
       <LocalPageLinks current={PATH} />
 
-      <CTASection
+      <CTASection audience="client"
         title="Tell me where you are and what you need"
         text="Send your town, your business and what the website should do. I'll suggest whether a call or a visit makes more sense, and give you a rough timeline."
         whatsappMessage={WHATSAPP}

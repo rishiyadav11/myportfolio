@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { localPages, mailtoLink, nav, site, whatsappLink } from "@/content/site";
+import { mailtoLink, nav, site, whatsappLink } from "@/content/site";
 import { Container } from "./Container";
 import { TrackedLink } from "./TrackedLink";
 
@@ -7,7 +7,7 @@ const linkCls = "inline-flex min-h-11 items-center text-ink-2 hover:text-ink hov
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const pages = [...nav, { href: "/website-audit", label: "Website audit" }, ...localPages];
+  const pages = [...nav, { href: "/contact", label: "Contact" }];
   return (
     <footer className="mt-auto overflow-hidden border-t-[1.5px] border-ink bg-surface">
       <Container className="grid gap-10 py-12 md:grid-cols-12 md:py-16">
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
       </Container>
       <Container className="flex flex-col gap-2 border-t border-line py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© {year} Rishi Yadav. Narnaul, Haryana, India.</p>
+        <p>© {year} Rishi Yadav. Forward deployed engineer, India.</p>
         <p className="flex gap-4">
           <Link href="/privacy" className={linkCls}>
             Privacy
@@ -71,7 +71,7 @@ export function Footer() {
         </p>
       </Container>
       <div aria-hidden="true" className="overflow-hidden">
-        <p className="-mb-[0.18em] text-center font-display text-[18.5vw] leading-[0.8] font-extrabold tracking-[-0.06em] text-ink select-none">
+        <p className="-mb-[0.06em] display-x text-center text-[16.5vw] whitespace-nowrap text-ink select-none">
           Rishi Yadav
         </p>
       </div>

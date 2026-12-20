@@ -253,7 +253,7 @@ export default function WebsiteAuditPage() {
         </div>
       </Section>
 
-      <CTASection
+      <CTASection audience="client"
         title="Want to know where your website stands?"
         text="Send me your website address and what it should be doing for your business. I'll confirm the scope, price and delivery date before starting."
         whatsappMessage="Hi Rishi, I'd like a website audit. My website is: "

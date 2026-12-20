@@ -19,7 +19,7 @@ export function personSchema(): Thing {
     "@id": PERSON_ID,
     name: site.name,
     alternateName: ["Rishi Yadav Developer"],
-    jobTitle: "Full-stack developer and web consultant",
+    jobTitle: "Forward deployed engineer",
     description: site.shortBio,
     url: site.url,
     image: absoluteUrl(site.photo.src),

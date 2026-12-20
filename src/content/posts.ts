@@ -14,6 +14,38 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "forward-deployed-engineer-without-the-title",
+    title: "I was a forward deployed engineer before I knew the title",
+    description:
+      "What a forward deployed engineer actually does, and what three years of building for real businesses taught me about the job.",
+    date: "2026-12-20",
+    readingTime: 3,
+  },
+  {
+    slug: "repair-shop-phone-problem",
+    title: "The repair shop didn't need a website. It needed the phone to stop ringing.",
+    description:
+      "How watching a shop counter for an afternoon turned a website request into a repair tracker, and what I'd measure next time.",
+    date: "2026-12-12",
+    readingTime: 3,
+  },
+  {
+    slug: "ai-review-replies-human-approval",
+    title: "Why my AI review replies need a human to press approve",
+    description:
+      "Generic AI replies sound fake. Grounding them in each business's own details helped; keeping a person in the loop made it trustworthy.",
+    date: "2026-12-04",
+    readingTime: 3,
+  },
+  {
+    slug: "what-pitching-schools-taught-me",
+    title: "What pitching robotics labs to schools taught me about building software",
+    description:
+      "Running sales and delivery for my own venture taught me that the buyer isn't the user, timing is part of the product, and follow-up is the job.",
+    date: "2026-11-26",
+    readingTime: 3,
+  },
+  {
     slug: "what-a-website-audit-finds",
     title: "What a website audit finds: lessons from auditing an investment firm's website",
     description:

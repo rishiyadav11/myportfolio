@@ -1,22 +1,23 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { projects } from "@/content/projects";
 
 const paths = [
   {
-    href: "/work-with-me",
-    label: "For businesses",
-    title: "Need a website for your business?",
-    text: "Websites, redesigns, web apps and audits. Fixed scope, quoted in writing.",
+    href: "/work",
+    label: "Shipped work",
+    title: `${projects.length} products, live and linkable`,
+    text: "Interfaces, dashboards, storefronts and an AI tool, each with its stack and what I built.",
   },
   {
     href: "/engineering",
     label: "For hiring teams",
-    title: "Hiring a full-stack engineer?",
-    text: "Next.js, TypeScript, Node.js, Python and LLM work, with architecture notes.",
+    title: "Stack, tradeoffs and code",
+    text: "How I build: architecture notes, the decisions behind them, and repos on GitHub.",
   },
 ] as const;
 
-/** The two audience paths under the home hero: large rows that invert on hover. */
+/** The two paths under the home hero: large rows that invert on hover. */
 export function PathSplit({ className = "" }: { className?: string }) {
   return (
     <nav aria-label="Choose where to start" className={className} style={{ "--d": "800ms" } as React.CSSProperties}>

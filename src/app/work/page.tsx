@@ -1,16 +1,15 @@
 import { projects, industries } from "@/content/projects";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/Container";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageMast } from "@/components/PageMast";
 import { ProjectGrid, type GridProject } from "@/components/ProjectGrid";
 import { CTASection } from "@/components/CTASection";
 import { PrivateWork } from "@/components/PrivateWork";
-import { Contours } from "@/components/graphics";
 
 export const metadata = pageMetadata({
   title: "Case studies",
   description:
-    "Case studies from Rishi Yadav: websites and web apps for hospitals, institutes, hotels, shops, gyms and AI products. Live sites you can open and judge yourself.",
+    "Case studies from Rishi Yadav, forward deployed engineer: web apps, dashboards, an AI tool and sites in production, each with what was built and the stack behind it.",
   path: "/work",
 });
 
@@ -28,33 +27,27 @@ export default function WorkPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-10 pb-16 md:pt-14 md:pb-24">
-        <Contours
-          seed={5}
-          className="pointer-events-none absolute -top-56 -right-72 size-[44rem] text-line-strong opacity-70 md:-right-40 md:size-[56rem]"
-        />
+      {/* No overflow-hidden here: it would stop the preview panel in ProjectGrid from sticking. */}
+      <PageMast
+        word="Work"
+        meta={["Index", `${projects.length} projects`, "All live", "2023 – now"]}
+        crumbs={[{ name: "Work", path: "/work" }]}
+        title={
+          <>
+            Real businesses, real problems, <em>all of it live</em>
+          </>
+        }
+        intro="Each one started with someone describing what was going wrong. Open any of them on your phone, then read what the problem was, what I built and the stack behind it."
+      />
+      <section className="relative pt-4 pb-16 md:pb-24">
         <Container className="relative">
-          <Breadcrumbs items={[{ name: "Work", path: "/work" }]} />
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Selected work</p>
-            <h1 className="text-5xl md:text-7xl">
-              Websites and web apps for <em className="text-accent-text">real businesses</em>
-            </h1>
-            <p className="mt-5 text-lg text-ink-2 md:text-xl">
-              Each one is live, so you can open it on your own phone and judge for yourself. Read what the client
-              needed, what I built and the stack behind it.
-            </p>
-          </div>
-          <div className="mt-12 md:mt-14">
+          <div className="mt-6">
             <ProjectGrid projects={items} industries={industries} />
           </div>
           <PrivateWork />
         </Container>
       </section>
-      <CTASection
-        title="Need something similar?"
-        text="Tell me about your business and what the website needs to do. I'll reply with honest advice, a rough timeline and a price range."
-      />
+      <CTASection />
     </>
   );
 }
