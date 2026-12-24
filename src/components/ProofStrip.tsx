@@ -1,4 +1,4 @@
-import { projects } from "@/content/projects";
+import { liveProjects } from "@/content/projects";
 import { site } from "@/content/site";
 import { Container } from "./Container";
 
@@ -33,11 +33,11 @@ export function ProofStrip() {
         <ul className="grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           <li className="bg-bg py-6 sm:px-6 lg:py-8 lg:pl-0">
             <p className="flex items-baseline gap-3">
-              <span className="font-display text-5xl leading-none text-accent-text">{projects.length}</span>
+              <span className="font-display text-5xl leading-none text-accent-text">{liveProjects.length}</span>
               <span className="font-display text-xl leading-tight text-ink">live sites you can visit</span>
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-3 font-mono text-xs">
-              {projects.map((p) => (
+              {liveProjects.map((p) => (
                 <li key={p.slug}>
                   <a
                     href={p.url}

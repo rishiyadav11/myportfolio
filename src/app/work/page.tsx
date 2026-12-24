@@ -1,4 +1,4 @@
-import { projects, industries } from "@/content/projects";
+import { projects, liveProjects, industries } from "@/content/projects";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/Container";
 import { PageMast } from "@/components/PageMast";
@@ -34,11 +34,11 @@ export default function WorkPage() {
       {/* No overflow-hidden here: it would stop the preview panel in ProjectGrid from sticking. */}
       <PageMast
         word="Work"
-        meta={["Index", `${projects.length} projects`, "All live", "2023 – now"]}
+        meta={["Index", `${projects.length} projects`, `${liveProjects.length} live`, "2023 – now"]}
         crumbs={[{ name: "Work", path: "/work" }]}
         title={
           <>
-            Real businesses, real problems, <em>all of it live</em>
+            Real businesses, real problems, <em>all of it shipped</em>
           </>
         }
         intro="Each one started with someone describing what was going wrong. Open any of them on your phone, then read what the problem was, what I built and the stack behind it."

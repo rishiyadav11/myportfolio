@@ -49,7 +49,8 @@ export type Project = {
   industry: Industry;
   city?: string;
   year?: number;
-  url: string;
+  /** Live site. Leave out when the site is offline and the UI hides the link. */
+  url?: string;
   /** Extra live URLs (e.g. subdomains) shown under the main link. */
   links?: { label: string; url: string }[];
   /** One plain-language line for cards. */
@@ -357,7 +358,7 @@ export const projects: Project[] = [
     slug: "reworks-studio",
     client: "Reworks Studio",
     industry: "Brands & studios",
-    url: "https://www.reworksstudio.in/",
+    // No `url`: reworksstudio.in stopped resolving (checked 24 Dec 2026).
     summary: "Studio website for a software and AI engineering practice.",
     built: [
       "Hand-drawn style home page with services, work and process sections",
@@ -368,6 +369,9 @@ export const projects: Project[] = [
     screenshots: shots("reworks-studio", "Reworks Studio"),
   },
 ];
+
+/** Projects whose site can still be visited. */
+export const liveProjects = projects.filter((p): p is Project & { url: string } => Boolean(p.url));
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 export const featuredProjects = () => projects.filter((p) => p.featured);

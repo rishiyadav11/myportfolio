@@ -50,7 +50,7 @@ export function CookieConsent() {
         <div
           role="region"
           aria-label="Cookie consent"
-          className="fixed inset-x-3 bottom-3 z-50 max-w-md rounded-xl border border-line bg-surface p-4 shadow-card sm:left-auto sm:right-4"
+          className="print:hidden fixed inset-x-3 bottom-3 z-50 max-w-md rounded-xl border border-line bg-surface p-4 shadow-card sm:left-auto sm:right-4"
         >
           <p className="text-sm text-ink-2">
             I use Google Analytics to see which pages are useful. No ads, no selling data.{" "}

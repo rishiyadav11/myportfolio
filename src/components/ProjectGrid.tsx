@@ -138,16 +138,18 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
                             className="size-4 transition-transform duration-150 group-hover:translate-x-0.5"
                           />
                         </span>
-                        <a
-                          href={p.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="relative z-10 inline-flex min-h-11 items-center gap-1 font-mono text-xs text-muted underline decoration-line-strong hover:text-ink hover:decoration-ink"
-                        >
-                          {host(p.url)}
-                          <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                          <span className="sr-only">(live site, opens in a new tab)</span>
-                        </a>
+                        {p.url && (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="relative z-10 inline-flex min-h-11 items-center gap-1 font-mono text-xs text-muted underline decoration-line-strong hover:text-ink hover:decoration-ink"
+                          >
+                            {host(p.url)}
+                            <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                            <span className="sr-only">(live site, opens in a new tab)</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -179,7 +181,7 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
                     <span className="size-2.5 rounded-full bg-line-strong" />
                   </span>
                   <span className="mx-auto truncate rounded-md bg-surface px-3 py-0.5 font-mono text-[0.6875rem] text-muted">
-                    {active ? host(active.url) : ""}
+                    {active?.url ? host(active.url) : ""}
                   </span>
                 </div>
                 <div className="relative aspect-[1440/900] bg-surface-2">

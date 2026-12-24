@@ -92,10 +92,10 @@ export default function EngineeringPage() {
               <dd className="mt-1 text-ink">Customer-facing builds: full-stack TypeScript, APIs and databases, LLM integrations</dd>
             </div>
             <div>
-              <dt className="eyebrow">Live work</dt>
+              <dt className="eyebrow">Work</dt>
               <dd className="mt-1">
                 <Link href="/work" className="text-accent-text underline">
-                  {projects.length} projects with live links
+                  {projects.length} case studies
                 </Link>
               </dd>
             </div>

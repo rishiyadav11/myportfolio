@@ -10,14 +10,14 @@ const CASE_STUDIES_UPDATED = REDESIGN;
 
 const staticPages: { path: string; priority: number; updated: string }[] = [
   { path: "/", priority: 1, updated: "2026-12-24" },
-  { path: "/work", priority: 0.9, updated: REDESIGN },
+  { path: "/work", priority: 0.9, updated: "2026-12-24" },
   { path: "/work-with-me", priority: 0.9, updated: REDESIGN },
   { path: "/website-audit", priority: 0.8, updated: REDESIGN },
   { path: "/website-developer-narnaul", priority: 0.8, updated: REDESIGN },
   { path: "/website-developer-haryana", priority: 0.8, updated: REDESIGN },
   { path: "/website-developer-delhi", priority: 0.8, updated: REDESIGN },
   { path: "/engineering", priority: 0.7, updated: "2026-12-24" },
-  { path: "/resume", priority: 0.6, updated: REDESIGN },
+  { path: "/resume", priority: 0.6, updated: "2026-12-24" },
   { path: "/about", priority: 0.7, updated: "2026-12-24" },
   { path: "/writing", priority: 0.7, updated: REDESIGN },
   { path: "/contact", priority: 0.8, updated: REDESIGN },

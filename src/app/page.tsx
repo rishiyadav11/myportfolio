@@ -178,7 +178,7 @@ export default function HomePage() {
                 Shipped, <em>not mocked up</em>
               </>
             }
-            intro={`${projects.length} products and sites in production. Real businesses, real users. I built each one, and every link is live.`}
+            intro={`${projects.length} products and sites shipped. Real businesses, real users. I built each one, and every link is live.`}
             link={{ href: "/work", label: `All ${projects.length} case studies` }}
           />
         </Container>

@@ -108,7 +108,7 @@ export function creativeWorkSchema(p: Project): Thing {
     creator: { "@id": PERSON_ID },
     ...(p.year ? { dateCreated: String(p.year) } : {}),
     image: absoluteUrl(p.screenshots.desktop),
-    sameAs: p.url,
+    ...(p.url ? { sameAs: p.url } : {}),
     keywords: p.stack.join(", "),
   };
 }

@@ -147,9 +147,11 @@ export default function ResumePage() {
                   <h3 className="font-sans text-base font-semibold">
                     {p.client} <span className="font-normal text-muted">· {p.industry}</span>
                   </h3>
-                  <a href={p.url} className="font-mono text-xs text-muted underline">
-                    {host(p.url)}
-                  </a>
+                  {p.url && (
+                    <a href={p.url} className="font-mono text-xs text-muted underline">
+                      {host(p.url)}
+                    </a>
+                  )}
                 </div>
                 <p className="text-ink-2">{p.summary}</p>
                 <p className="font-mono text-xs text-muted">{p.stack.join(", ")}</p>

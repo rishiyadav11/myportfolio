@@ -130,10 +130,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <p className="mt-5 max-w-2xl text-lg text-ink-2 md:text-xl">{p.summary}</p>
               </div>
               <div className="flex flex-col items-start gap-2 md:col-span-4 md:items-end">
-                <ButtonLink href={p.url} variant="secondary">
-                  Visit {host(p.url)} <ArrowUpRight aria-hidden="true" className="size-4" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </ButtonLink>
+                {p.url && (
+                  <ButtonLink href={p.url} variant="secondary">
+                    Visit {host(p.url)} <ArrowUpRight aria-hidden="true" className="size-4" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </ButtonLink>
+                )}
                 {p.links?.map((l) => (
                   <a
                     key={l.url}
