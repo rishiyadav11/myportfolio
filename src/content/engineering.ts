@@ -91,59 +91,67 @@ export const engineeringNotes: EngineeringNote[] = [
 ];
 
 export type Repo = {
+  /** Shown on the card. May differ from the GitHub name; `url` is what links. */
   name: string;
-  /** From the GitHub API. Null when the repo has no description. */
-  description: string | null;
-  language: string | null;
+  /** One or two lines, checked against the repo's README and package.json. */
+  description: string;
+  stack: string[];
   url: string;
   homepage?: string;
 };
 
 /**
  * Public, non-fork repositories fetched once from
- * https://api.github.com/users/rishiyadav11/repos on 15 Oct 2026.
- * TODO: Rishi to pick the final set and add one-line descriptions on GitHub (most are empty).
+ * https://api.github.com/users/rishiyadav11/repos on 15 Oct 2026. Descriptions and stacks
+ * written from each repo's code on 24 Dec 2026.
+ * TODO: Rishi to add the same one-line descriptions on GitHub (most are empty there).
  */
 export const repos: Repo[] = [
   {
     name: "chattrix",
-    description: null,
-    language: "TypeScript",
+    description:
+      "Real-time chat app with one-to-one and group messaging over WebSockets, JWT sign-in, and a Docker Compose setup.",
+    stack: ["TypeScript", "React", "Express", "Socket.IO", "MongoDB"],
     url: "https://github.com/rishiyadav11/chattrix",
-    homepage: "https://chattrix.tech/",
+    // TODO: chattrix.tech stopped responding (checked 24 Dec 2026). Add `homepage` back when it's up.
   },
   {
-    name: "neuronote-blog-",
-    description: "A full-stack website using Hono.js and React.",
-    language: "TypeScript",
+    // The GitHub repo name has a trailing hyphen, so the URL keeps it.
+    // TODO: Rishi to rename the repo on GitHub if wanted, then update `url`.
+    name: "neuronote-blog",
+    description:
+      "Full-stack blogging app: a Hono API on Cloudflare Workers with Prisma, and a React front end.",
+    stack: ["TypeScript", "React", "Hono", "Prisma", "Cloudflare Workers"],
     url: "https://github.com/rishiyadav11/neuronote-blog-",
     homepage: "https://neuronote-blog.vercel.app",
   },
   {
     name: "device-tracker",
-    description: null,
-    language: "TypeScript",
+    description:
+      "See where your own laptop or phone is from any browser, with an on-demand \"Locate now\" and a background agent for Windows.",
+    stack: ["TypeScript", "Next.js", "Auth.js", "Neon Postgres", "Drizzle", "Leaflet"],
     url: "https://github.com/rishiyadav11/device-tracker",
-    homepage: "https://device-tracker-plum.vercel.app",
+    // TODO: the Vercel deployment returns 404 (checked 24 Dec 2026). Add `homepage` back when it's up.
   },
   {
     name: "wikni",
-    description: null,
-    language: "TypeScript",
+    description: "Animated landing page for a personal wiki and note-taking app concept.",
+    stack: ["TypeScript", "Next.js", "Tailwind CSS", "GSAP", "Motion"],
     url: "https://github.com/rishiyadav11/wikni",
     homepage: "https://wikni.vercel.app",
   },
   {
     name: "vidogen",
-    description: null,
-    language: "TypeScript",
+    description: "Marketing site for an AI video generator concept, with features, pricing and contact pages.",
+    stack: ["TypeScript", "Next.js", "Tailwind CSS", "GSAP", "Motion"],
     url: "https://github.com/rishiyadav11/vidogen",
     homepage: "https://vidogen.vercel.app",
   },
   {
     name: "webkitter",
-    description: null,
-    language: "TypeScript",
+    description:
+      "Browser wallet tool that generates or imports Solana and Ethereum wallets from a recovery phrase.",
+    stack: ["TypeScript", "Next.js", "Solana web3.js", "ethers", "BIP39"],
     url: "https://github.com/rishiyadav11/webkitter",
     homepage: "https://webkitter.vercel.app",
   },

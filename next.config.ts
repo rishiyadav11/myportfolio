@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/ventures", destination: "/work-with-me", permanent: true },
       { source: "/techstack", destination: "/engineering", permanent: true },
+      { source: "/services", destination: "/work-with-me", permanent: true },
       { source: "/hire-me", destination: "/contact", permanent: true },
     ];
   },

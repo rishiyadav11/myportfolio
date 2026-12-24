@@ -5,11 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Industry, Project } from "@/content/projects";
+import { ProjectProof } from "./ProjectProof";
 import { ScreenshotFrame } from "./ScreenshotFrame";
 
 export type GridProject = Pick<
   Project,
-  "slug" | "client" | "industry" | "city" | "year" | "url" | "summary" | "screenshots"
+  "slug" | "client" | "industry" | "city" | "year" | "url" | "summary" | "screenshots" | "metrics" | "testimonial"
 >;
 
 const host = (url: string) => new URL(url).host.replace(/^www\./, "");
@@ -128,6 +129,7 @@ export function ProjectGrid({ projects, industries }: { projects: GridProject[];
                       </h2>
                       <p className="eyebrow mt-2">{meta}</p>
                       <p className="mt-3 max-w-xl text-ink-2">{p.summary}</p>
+                      <ProjectProof metrics={p.metrics} testimonial={p.testimonial} />
                       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-[0.9375rem]">
                         <span className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent-text">
                           Read case study

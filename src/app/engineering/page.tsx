@@ -6,6 +6,7 @@ import { PageMast } from "@/components/PageMast";
 import { ButtonLink } from "@/components/Button";
 import { TrackedLink } from "@/components/TrackedLink";
 import { PrivateWork } from "@/components/PrivateWork";
+import { StackBadges } from "@/components/StackBadges";
 import { site, mailtoLink } from "@/content/site";
 import { projects, getProject } from "@/content/projects";
 import { stack, engineeringNotes, repos, openTo, type EngineeringNote } from "@/content/engineering";
@@ -200,9 +201,9 @@ export default function EngineeringPage() {
                     {repo.name}
                   </a>
                 </h3>
-                {repo.description && <p className="mt-2 text-ink-2">{repo.description}</p>}
-                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4 text-sm text-muted">
-                  {repo.language && <span className="font-mono text-xs">{repo.language}</span>}
+                <p className="mt-2 text-ink-2">{repo.description}</p>
+                <StackBadges items={repo.stack} className="mt-4" />
+                <div className="mt-auto pt-3 text-sm text-muted">
                   {repo.homepage && (
                     <a
                       href={repo.homepage}

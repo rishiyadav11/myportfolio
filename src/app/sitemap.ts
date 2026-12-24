@@ -3,30 +3,32 @@ import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 import { posts } from "@/content/posts";
 
-// Bump when a static page's content changes meaningfully.
-const SITE_UPDATED = "2026-10-15";
+// Dates are real content changes. Google ignores lastmod when it's bumped without one,
+// so update `updated` only when that page's content changes.
+const REDESIGN = "2026-12-20";
+const CASE_STUDIES_UPDATED = REDESIGN;
 
-const staticPages: { path: string; priority: number }[] = [
-  { path: "/", priority: 1 },
-  { path: "/work", priority: 0.9 },
-  { path: "/work-with-me", priority: 0.9 },
-  { path: "/website-audit", priority: 0.8 },
-  { path: "/website-developer-narnaul", priority: 0.8 },
-  { path: "/website-developer-haryana", priority: 0.8 },
-  { path: "/website-developer-delhi", priority: 0.8 },
-  { path: "/engineering", priority: 0.7 },
-  { path: "/resume", priority: 0.6 },
-  { path: "/about", priority: 0.7 },
-  { path: "/writing", priority: 0.7 },
-  { path: "/contact", priority: 0.8 },
-  { path: "/privacy", priority: 0.2 },
+const staticPages: { path: string; priority: number; updated: string }[] = [
+  { path: "/", priority: 1, updated: "2026-12-24" },
+  { path: "/work", priority: 0.9, updated: REDESIGN },
+  { path: "/work-with-me", priority: 0.9, updated: REDESIGN },
+  { path: "/website-audit", priority: 0.8, updated: REDESIGN },
+  { path: "/website-developer-narnaul", priority: 0.8, updated: REDESIGN },
+  { path: "/website-developer-haryana", priority: 0.8, updated: REDESIGN },
+  { path: "/website-developer-delhi", priority: 0.8, updated: REDESIGN },
+  { path: "/engineering", priority: 0.7, updated: "2026-12-24" },
+  { path: "/resume", priority: 0.6, updated: REDESIGN },
+  { path: "/about", priority: 0.7, updated: "2026-12-24" },
+  { path: "/writing", priority: 0.7, updated: REDESIGN },
+  { path: "/contact", priority: 0.8, updated: REDESIGN },
+  { path: "/privacy", priority: 0.2, updated: "2026-10-15" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (p: string) => `${site.url}${p === "/" ? "" : p}`;
   return [
-    ...staticPages.map((p) => ({ url: url(p.path), lastModified: SITE_UPDATED, priority: p.priority })),
-    ...projects.map((p) => ({ url: url(`/work/${p.slug}`), lastModified: SITE_UPDATED, priority: 0.7 })),
+    ...staticPages.map((p) => ({ url: url(p.path), lastModified: p.updated, priority: p.priority })),
+    ...projects.map((p) => ({ url: url(`/work/${p.slug}`), lastModified: CASE_STUDIES_UPDATED, priority: 0.7 })),
     ...posts.map((p) => ({ url: url(`/writing/${p.slug}`), lastModified: p.updated ?? p.date, priority: 0.6 })),
   ];
 }

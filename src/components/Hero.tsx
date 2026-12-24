@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "./Container";
 import { KineticText } from "./motion/KineticText";
@@ -80,12 +80,23 @@ export function Hero() {
             className="fade-in flex flex-wrap gap-3 md:col-span-4 md:justify-end"
             style={{ "--d": "850ms" } as React.CSSProperties}
           >
-            <Link href="#work-title" className="btn btn-primary min-h-13 px-6">
+            <Link href="/contact" className="btn btn-primary min-h-13 px-6">
+              Start a project <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+            <Link href="#work-title" className="btn btn-secondary min-h-13 px-6">
               See the work <ArrowDown aria-hidden="true" className="size-4" />
             </Link>
-            <TrackedLink href={site.resumePdf} event="resume_download" download variant="secondary" className="min-h-13 px-6">
-              <Download aria-hidden="true" className="size-4" /> Resume
-            </TrackedLink>
+            <p className="flex w-full flex-wrap items-center gap-x-2 text-[0.9375rem] text-muted md:justify-end">
+              Hiring?
+              <TrackedLink
+                href={site.resumePdf}
+                event="resume_download"
+                download
+                className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+              >
+                Download my resume
+              </TrackedLink>
+            </p>
           </div>
         </div>
       </Container>

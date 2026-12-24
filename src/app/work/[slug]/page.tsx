@@ -208,10 +208,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </ol>
           </Block>
 
-          {p.results.length > 0 && (
+          {p.metrics && p.metrics.length > 0 && (
             <Block id="results" title="Results">
               <dl className="grid gap-4 sm:grid-cols-2">
-                {p.results.map((r) => (
+                {p.metrics.map((r) => (
                   <div key={r.label} className="rounded-xl border border-line bg-surface p-6">
                     <dt className="eyebrow">{r.label}</dt>
                     <dd className="mt-2 font-display text-4xl leading-none text-ink">{r.value}</dd>
@@ -228,10 +228,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </Block>
           )}
 
-          {p.quote && (
+          {p.testimonial && (
             <section aria-label="Client quote" className="border-t border-line py-10 md:py-14">
               <div className="md:ml-[33.333%] md:pl-8">
-                <Testimonial text={p.quote.text} author={p.quote.author} title={p.quote.title} />
+                <Testimonial {...p.testimonial} />
               </div>
             </section>
           )}

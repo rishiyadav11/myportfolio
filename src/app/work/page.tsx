@@ -14,16 +14,20 @@ export const metadata = pageMetadata({
 });
 
 export default function WorkPage() {
-  const items: GridProject[] = projects.map(({ slug, client, industry, city, year, url, summary, screenshots }) => ({
-    slug,
-    client,
-    industry,
-    city,
-    year,
-    url,
-    summary,
-    screenshots,
-  }));
+  const items: GridProject[] = projects.map(
+    ({ slug, client, industry, city, year, url, summary, screenshots, metrics, testimonial }) => ({
+      slug,
+      client,
+      industry,
+      city,
+      year,
+      url,
+      summary,
+      screenshots,
+      metrics,
+      testimonial,
+    }),
+  );
 
   return (
     <>

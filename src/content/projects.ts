@@ -2,8 +2,11 @@
  * Case studies. Add a project by appending an object here and dropping
  * screenshots into /public/work/<slug>-desktop.webp and <slug>-mobile.webp.
  *
- * Honesty rule: only fill `results`, `quote`, `role`, `duration` with real,
- * confirmed information. Leave them empty/undefined otherwise and the UI hides them.
+ * Honesty rule: only fill `metrics`, `testimonial`, `role`, `duration` with real,
+ * confirmed information. Leave them out otherwise and the UI hides them. Example:
+ *
+ *   metrics: [{ label: "<what>", value: "<measured number>", note: "<how and when measured>" }],
+ *   testimonial: { quote: "<their words>", author: "<name>", role: "<job, company>" },
  */
 
 export type Industry =
@@ -25,11 +28,19 @@ export const industries: Industry[] = [
   "Brands & studios",
 ];
 
-export type Result = {
+/** A measured outcome: Lighthouse score, load time, enquiry lift, and so on. */
+export type Metric = {
   label: string;
   value: string;
   /** e.g. "Measured 15 Oct 2026, Lighthouse mobile" */
   note?: string;
+};
+
+/** A client's own words, published with their permission. */
+export type ProjectTestimonial = {
+  quote: string;
+  author: string;
+  role?: string;
 };
 
 export type Project = {
@@ -47,8 +58,8 @@ export type Project = {
   duration?: string;
   problem?: string;
   built: string[];
-  results: Result[];
-  quote?: { text: string; author: string; title?: string };
+  metrics?: Metric[];
+  testimonial?: ProjectTestimonial;
   stack: string[];
   /** Areas used to link from local landing pages. */
   region?: "Narnaul" | "Haryana" | "Delhi NCR" | "India";
@@ -77,7 +88,7 @@ export const projects: Project[] = [
     industry: "Healthcare",
     city: "Narnaul",
     region: "Narnaul",
-    // TODO: confirm year, role, duration, problem and results.
+    // TODO: confirm year, role, duration, problem and metrics.
     url: "https://www.goyalnetra.com/",
     summary: "Website for an eye hospital: treatments, doctors and appointment enquiries.",
     built: [
@@ -85,7 +96,6 @@ export const projects: Project[] = [
       "Doctor profiles and hospital information",
       "Appointment enquiry flow that works on any phone",
     ],
-    results: [],
     stack: ["Next.js", "React", "Tailwind CSS", "Node.js"],
     featured: true,
     screenshots: shots("goyal-netra", "Goyal Netra"),
@@ -94,7 +104,7 @@ export const projects: Project[] = [
     slug: "pariksha-career-institute",
     client: "Pariksha Career Institute",
     industry: "Education",
-    // TODO: confirm city, year, role, duration, problem and results.
+    // TODO: confirm city, year, role, duration, problem and metrics.
     url: "https://www.parikshacareerinstitute.in/",
     summary: "Website for a coaching institute running NEET, JEE, Olympiad and foundation batches.",
     built: [
@@ -102,7 +112,6 @@ export const projects: Project[] = [
       "Admission enquiry form for parents and students",
       "Fast, mobile-first layout for students on budget phones",
     ],
-    results: [],
     stack: ["Next.js", "React", "PostgreSQL", "Tailwind CSS"],
     featured: true,
     screenshots: shots("pariksha-career-institute", "Pariksha Career Institute"),
@@ -113,7 +122,8 @@ export const projects: Project[] = [
     industry: "Hospitality",
     city: "Narnaul",
     region: "Narnaul",
-    // TODO: confirm year, role, duration, problem and results.
+    // TODO: confirm year, role, duration, problem and metrics.
+    // Spelling is correct: the client registered "chadni", and chandniresorts.in does not exist.
     url: "https://www.chadniresorts.in/",
     summary: "Resort website with rooms, amenities, events and booking requests.",
     built: [
@@ -121,7 +131,6 @@ export const projects: Project[] = [
       "Booking request form that reaches the front desk directly",
       "Event and wedding enquiry flow",
     ],
-    results: [],
     stack: ["Next.js", "Tailwind CSS"],
     featured: true,
     screenshots: shots("chadni-resorts", "Chandni Resorts"),
@@ -134,7 +143,7 @@ export const projects: Project[] = [
     industry: "Fitness",
     city: "Narnaul",
     region: "Narnaul",
-    // TODO: confirm year, role, duration, problem and results.
+    // TODO: confirm year, role, duration, problem and metrics.
     url: "https://www.rbhealthclub.com/",
     summary: "Gym website with programmes, membership plans and enquiries.",
     built: [
@@ -142,7 +151,6 @@ export const projects: Project[] = [
       "Membership enquiry flow",
       "Mobile-first layout for people checking plans on the go",
     ],
-    results: [],
     stack: ["Next.js", "Tailwind CSS", "Node.js"],
     screenshots: shots("rb-health-club", "RB Health Club"),
   },
@@ -150,7 +158,7 @@ export const projects: Project[] = [
     slug: "reviewboost-ai",
     client: "ReviewBoost AI",
     industry: "SaaS & AI",
-    // TODO: confirm year, role, duration, problem and results.
+    // TODO: confirm year, role, duration, problem and metrics.
     url: "https://reviewboosted.in/",
     summary: "AI tool that drafts replies to customer reviews, grounded in each business's own details.",
     built: [
@@ -158,7 +166,6 @@ export const projects: Project[] = [
       "Retrieval over each business's own information so replies stay specific",
       "Web dashboard to review and approve replies",
     ],
-    results: [],
     stack: ["Python", "FastAPI", "Llama 3", "Qdrant", "LangChain", "Next.js"],
     featured: true,
     architecture: {
@@ -171,7 +178,7 @@ export const projects: Project[] = [
   },
 
   // Added 15 Oct 2026. Summaries and "built" lists describe what is visible on each
-  // live site. TODO for all: confirm year, role, duration, problem, results and stack.
+  // live site. TODO for all: confirm year, role, duration, problem, metrics and stack.
   {
     slug: "vijay-hospital",
     client: "Vijay Hospital",
@@ -186,7 +193,6 @@ export const projects: Project[] = [
       "Doctor, empanelment and facility pages, plus blogs and careers",
       "Appointment booking and quick call buttons on every page",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("vijay-hospital", "Vijay Hospital"),
   },
@@ -203,7 +209,6 @@ export const projects: Project[] = [
       "Facilities, team and gallery pages",
       "Enquiry and contact flow for students and parents",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("gice-academy", "GICE Computer Education"),
   },
@@ -218,7 +223,6 @@ export const projects: Project[] = [
       "Research and resources sections",
       "Enquiry flow for schools that want to bring the programme in",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("revonix-labs", "Revonix Labs"),
   },
@@ -235,7 +239,6 @@ export const projects: Project[] = [
       "Booking enquiry flow for rooms and events",
       "Pages for the conference hall and wedding venue",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("saawariya-hotels", "Saawariya Hotels"),
   },
@@ -252,7 +255,6 @@ export const projects: Project[] = [
       "Brand and collection pages customers can browse before visiting",
       "Delivery, installation and contact information",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("electronic-smart-plaza", "Electronics Smart Plaza"),
   },
@@ -269,7 +271,6 @@ export const projects: Project[] = [
       "Separate information for retail shoppers and wholesale buyers",
       "Store location and contact details for walk-in customers",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("om-garments", "Om Garments"),
   },
@@ -287,7 +288,6 @@ export const projects: Project[] = [
       "A separate site for Tally sales, renewals, cloud hosting and support",
       "Store hours, location and WhatsApp contact on every page",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("happy-laptops", "Happy Laptops & Computer"),
   },
@@ -304,7 +304,6 @@ export const projects: Project[] = [
       "Public status page where customers check their repair without calling",
       "Installable web app for staff to manage the workshop, with nothing to download from an app store",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("happy-laptops-repair", "Happy Laptops repair tracker"),
   },
@@ -321,7 +320,6 @@ export const projects: Project[] = [
       "Training and coaching information",
       "Join and contact buttons linked to RB Health Club",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("ravi-jangid", "Ravi Jangid"),
   },
@@ -336,7 +334,6 @@ export const projects: Project[] = [
       "Media and gallery section",
       "Skills, testimonials and contact pages",
     ],
-    results: [],
     stack: [], // TODO: confirm stack (couldn't tell from the live site).
     screenshots: shots("ram-gurjar", "Ram Gurjar"),
   },
@@ -353,7 +350,6 @@ export const projects: Project[] = [
       "Lead capture with a booking call to action",
       "Dark, video-led design to match the agency's style",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("vidocraft", "Vidocraft"),
   },
@@ -368,7 +364,6 @@ export const projects: Project[] = [
       "Pages explaining web apps, AI agents and custom software services",
       "Booking flow for scoping calls",
     ],
-    results: [],
     stack: ["Next.js"],
     screenshots: shots("reworks-studio", "Reworks Studio"),
   },

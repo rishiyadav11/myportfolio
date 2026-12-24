@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/content/projects";
+import { ProjectProof } from "./ProjectProof";
 import { ScreenshotFrame } from "./ScreenshotFrame";
 
 export function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
@@ -23,6 +24,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
           </h3>
           <p className="eyebrow mt-1">{meta}</p>
           <p className="mt-2 text-ink-2">{project.summary}</p>
+          <ProjectProof metrics={project.metrics} testimonial={project.testimonial} />
         </div>
         <ArrowUpRight
           aria-hidden="true"

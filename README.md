@@ -32,7 +32,7 @@ Fields set to `null` in the content files are hidden on the site. Search the rep
 ## Add a project
 
 1. Capture screenshots of the live site: desktop at 1440x900 and mobile at 390x844 (@2x, saved as 780x1688). Save as WebP to `public/work/<slug>-desktop.webp` and `public/work/<slug>-mobile.webp`.
-2. Add an object to the `projects` array in `src/content/projects.ts`. Only fill `results`, `quote`, `role` and `duration` with real, confirmed information; empty sections are hidden.
+2. Add an object to the `projects` array in `src/content/projects.ts`. Only fill `metrics`, `testimonial`, `role` and `duration` with real, confirmed information; empty sections are hidden.
 3. Set `featured: true` to show it on the home page, and `region` to list it on a local page.
 
 The case-study page, OG image, sitemap entry and CreativeWork schema are generated automatically.

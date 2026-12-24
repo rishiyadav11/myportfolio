@@ -1,20 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Section } from "@/components/Section";
+import { StackBadges } from "@/components/StackBadges";
+import { CTASection } from "@/components/CTASection";
 import { PageMast } from "@/components/PageMast";
 import { JsonLd } from "@/components/JsonLd";
 import { TrackedLink } from "@/components/TrackedLink";
 import { buttonClass } from "@/components/Button";
-import { site, mailtoLink } from "@/content/site";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { personSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
   title: "About Rishi Yadav",
   description:
-    "Rishi Yadav is a forward deployed engineer from India. He sits with the people who have a business problem, works out what will help, and ships it. Who he is, how he got here, and how he works.",
+    "Rishi Yadav is a forward deployed engineer and full-stack developer from Narnaul, Haryana. His background, how he works with businesses, and his core stack.",
   path: "/about",
   type: "profile",
 });
@@ -32,6 +34,28 @@ const values = [
     title: "Own the outcome",
     text: "I've run client projects and my own ventures end to end, from the first call to launch and the fixes after it. If it isn't being used, it isn't done.",
   },
+];
+
+/** What a business can expect when I take on its project. */
+const terms = [
+  { label: "Fixed scope", text: "What I'll build and what I won't, agreed before any code." },
+  { label: "Written quote", text: "The price and timeline in writing, so there are no surprises later." },
+  {
+    label: "Who I work with",
+    text: "Clinics, coaching institutes, retailers and companies in Narnaul, across Delhi NCR and the rest of India.",
+  },
+];
+
+const coreStack = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "Node.js",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "LLM APIs and RAG",
 ];
 
 // TODO: Rishi to update "now" items every few months.
@@ -103,6 +127,7 @@ export default function AboutPage() {
                 That&apos;s taught me more about what customers actually need than any spec has.
               </p>
               <p>
+                I&apos;m based in Narnaul, Haryana, where I also work as a full-stack developer and web consultant.
                 I&apos;m in the final year of a {site.education.degree} at {site.education.school}, and I&apos;m looking
                 for a remote team that puts engineers in front of customers.
               </p>
@@ -111,9 +136,9 @@ export default function AboutPage() {
               <Link href="/work" className={buttonClass("primary")}>
                 See my work <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
-              <Link href="/resume" className={buttonClass("secondary")}>
-                Resume
-              </Link>
+              <TrackedLink href={site.resumePdf} event="resume_download" download variant="secondary">
+                <Download aria-hidden="true" className="size-4" /> Download resume
+              </TrackedLink>
             </div>
           </div>
         </div>
@@ -134,6 +159,45 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section
+        id="clients"
+        eyebrow="For businesses"
+        title="How a project with me runs"
+        className="border-t border-line"
+      >
+        <div className="grid gap-10 md:grid-cols-12">
+          <dl className="space-y-6 md:col-span-7">
+            {terms.map((t) => (
+              <div key={t.label}>
+                <dt className="font-semibold text-ink">{t.label}</dt>
+                <dd className="mt-1 max-w-prose text-ink-2">{t.text}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="sr-only">More detail</dt>
+              <dd>
+                <Link
+                  href="/work-with-me"
+                  className="inline-flex min-h-11 items-center font-semibold text-accent-text underline underline-offset-4"
+                >
+                  Services, timelines and what&apos;s included
+                </Link>
+              </dd>
+            </div>
+          </dl>
+          <div className="md:col-span-5">
+            <h3 className="text-xl">Core stack</h3>
+            <StackBadges items={coreStack} className="mt-4" />
+            <Link
+              href="/engineering"
+              className="mt-4 inline-flex min-h-11 items-center text-accent-text underline underline-offset-4"
+            >
+              Full stack and engineering notes
+            </Link>
+          </div>
+        </div>
       </Section>
 
       <Section id="now" eyebrow="Now" title="What I'm working on now" className="border-t border-line">
@@ -162,16 +226,17 @@ export default function AboutPage() {
                   </a>
                 </li>
               ))}
-              <li>
-                <TrackedLink href={mailtoLink()} event="email_click" variant="secondary">
-                  <Mail aria-hidden="true" className="size-4" />
-                  Email
-                </TrackedLink>
-              </li>
             </ul>
           </div>
         </div>
       </Section>
+
+      <CTASection
+        audience="client"
+        title="Have a role or a project in mind?"
+        text="Message me on WhatsApp or by email. Tell me what's going wrong and I'll tell you how I'd start on it."
+        whatsappMessage="Hi Rishi, I read your About page and would like to talk."
+      />
     </>
   );
 }
