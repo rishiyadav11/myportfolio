@@ -89,7 +89,7 @@ const severityStyle: Record<Severity, string> = {
 function SeverityBadge({ severity }: { severity: Severity }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-xs uppercase tracking-wide ${severityStyle[severity]}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase ${severityStyle[severity]}`}
     >
       {severity}
     </span>
@@ -103,15 +103,15 @@ export function AuditSampleReport() {
   }));
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
-      <div className="flex flex-col gap-4 border-b border-line bg-surface-2 px-5 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
+    <figure className="overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-surface">
+      <div className="flex flex-col gap-4 border-b border-line px-5 py-6 sm:flex-row sm:items-center sm:justify-between md:px-8">
         <div>
-          <p className="eyebrow">Sample report (anonymised)</p>
-          <p className="mt-1 font-display text-xl text-ink">Website audit: summary of findings</p>
+          <p className="text-xs font-semibold text-muted uppercase">Sample report (anonymised)</p>
+          <p className="mt-1 font-display text-2xl leading-tight font-semibold text-ink md:text-3xl">Website audit: summary of findings</p>
         </div>
         <ul className="flex flex-wrap gap-2" aria-label="Findings by severity">
           {counts.map((c) => (
-            <li key={c.severity} className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm">
+            <li key={c.severity} className="flex items-center gap-2 rounded-full bg-surface-2 py-1.5 pr-3 pl-1.5 text-sm">
               <SeverityBadge severity={c.severity} />
               <span className="font-semibold text-ink">{c.count}</span>
             </li>
@@ -126,7 +126,7 @@ export function AuditSampleReport() {
           <thead>
             <tr className="border-b border-line">
               {["Severity", "Area", "Finding", "Fix", "Effort"].map((h) => (
-                <th key={h} scope="col" className="eyebrow px-5 py-3 font-normal first:pl-8 last:pr-8">
+                <th key={h} scope="col" className="px-5 py-3 text-xs font-semibold text-muted uppercase first:pl-8 last:pr-8">
                   {h}
                 </th>
               ))}
@@ -141,7 +141,7 @@ export function AuditSampleReport() {
                 <td className="px-5 py-4 font-semibold whitespace-nowrap text-ink">{f.area}</td>
                 <td className="px-5 py-4 text-ink-2">{f.finding}</td>
                 <td className="px-5 py-4 text-ink-2">{f.fix}</td>
-                <td className="py-4 pr-8 pl-5 font-mono text-sm text-ink-2">{f.effort}</td>
+                <td className="py-4 pr-8 pl-5 text-sm text-ink-2">{f.effort}</td>
               </tr>
             ))}
           </tbody>
@@ -155,7 +155,7 @@ export function AuditSampleReport() {
             <div className="flex items-center gap-3">
               <SeverityBadge severity={f.severity} />
               <span className="font-semibold text-ink">{f.area}</span>
-              <span className="ml-auto font-mono text-xs text-muted">{f.effort}</span>
+              <span className="ml-auto text-xs text-muted">{f.effort}</span>
             </div>
             <p className="mt-3 text-ink-2">{f.finding}</p>
             <p className="mt-2 text-ink-2">

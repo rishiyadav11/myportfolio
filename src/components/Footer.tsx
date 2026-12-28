@@ -1,78 +1,71 @@
 import Link from "next/link";
 import { mailtoLink, nav, site, whatsappLink } from "@/content/site";
-import { Container } from "./Container";
 import { TrackedLink } from "./TrackedLink";
 
-const linkCls = "inline-flex min-h-11 items-center text-ink-2 hover:text-ink hover:underline";
+const linkCls = "inline-flex min-h-11 items-center font-semibold text-ink no-underline";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const pages = [...nav, { href: "/contact", label: "Contact" }];
   return (
-    <footer className="mt-auto overflow-hidden border-t-[1.5px] border-ink bg-surface">
-      <Container className="grid gap-10 py-12 md:grid-cols-12 md:py-16">
-        <div className="md:col-span-5">
-          <p className="font-display text-xl text-ink">Rishi Yadav</p>
-          <p className="mt-3 max-w-sm text-ink-2">{site.shortBio}</p>
-          <p className="mt-4 text-sm text-muted">{site.location.label}</p>
+    <footer className="relative z-10 mt-auto overflow-hidden bg-bg px-(--edge) pt-16 md:pt-24">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+        <p className="font-display text-3xl leading-[1.02] font-semibold md:text-5xl">
+          Real problems.
+          <br />
+          Thanks for stopping by.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[0.9375rem]">
+          {pages.map((l) => (
+            <Link key={l.href} href={l.href} className={linkCls}>
+              <span className="link-draw">{l.label}</span>
+            </Link>
+          ))}
+          <a href="#main" className="btn btn-primary min-h-11 py-2">
+            Back to top
+          </a>
         </div>
-        <div className="md:col-span-3">
-          <h2 className="eyebrow mb-3 font-mono">Contact</h2>
-          <ul className="text-[0.9375rem]">
-            <li>
-              <TrackedLink href={mailtoLink()} event="email_click" className={linkCls}>
-                {site.email}
-              </TrackedLink>
-            </li>
-            <li>
-              <TrackedLink href={whatsappLink()} event="whatsapp_click" className={linkCls}>
-                WhatsApp {site.phone.display}
-              </TrackedLink>
-            </li>
-            <li>
-              <a href={site.social.linkedin} className={linkCls} rel="me noopener noreferrer" target="_blank">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={site.social.github} className={linkCls} rel="me noopener noreferrer" target="_blank">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={site.social.x} className={linkCls} rel="me noopener noreferrer" target="_blank">
-                X
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className="md:col-span-4">
-          <h2 className="eyebrow mb-3 font-mono">Pages</h2>
-          <ul className="text-[0.9375rem]">
-            {pages.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className={linkCls}>
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
-      <Container className="flex flex-col gap-2 border-t border-line py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© {year} Rishi Yadav. Forward deployed engineer, India.</p>
-        <p className="flex gap-4">
+      </div>
+
+      <ul className="mt-12 flex flex-wrap gap-x-6 text-[0.9375rem] md:mt-20">
+        <li>
+          <TrackedLink href={mailtoLink()} event="email_click" className={linkCls}>
+            <span className="link-draw">{site.email}</span>
+          </TrackedLink>
+        </li>
+        <li>
+          <TrackedLink href={whatsappLink()} event="whatsapp_click" className={linkCls}>
+            <span className="link-draw">WhatsApp {site.phone.display}</span>
+          </TrackedLink>
+        </li>
+        {(
+          [
+            ["LinkedIn", site.social.linkedin],
+            ["GitHub", site.social.github],
+            ["X", site.social.x],
+          ] as const
+        ).map(([label, href]) => (
+          <li key={label}>
+            <a href={href} className={linkCls} rel="me noopener noreferrer" target="_blank">
+              <span className="link-draw">{label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p
+        aria-hidden="true"
+        className="display-x mt-6 text-center text-[13.2vw] whitespace-nowrap text-ink select-none"
+      >
+        Rishi Yadav
+      </p>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 py-3 text-xs font-semibold uppercase">
+        <p>© {year} Rishi Yadav</p>
+        <p className="flex gap-5">
           <Link href="/privacy" className={linkCls}>
             Privacy
           </Link>
-          <Link href="/resume" className={linkCls}>
-            Resume
-          </Link>
-        </p>
-      </Container>
-      <div aria-hidden="true" className="overflow-hidden">
-        <p className="-mb-[0.06em] display-x text-center text-[16.5vw] whitespace-nowrap text-ink select-none">
-          Rishi Yadav
+          <span className="hidden items-center sm:inline-flex">{site.location.label}</span>
         </p>
       </div>
     </footer>

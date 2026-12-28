@@ -9,17 +9,17 @@ export function PrivateWork() {
   return (
     <aside
       aria-labelledby="private-work-title"
-      className="mt-16 grid gap-6 rounded-xl border border-line bg-surface p-6 sm:p-8 md:mt-20 md:grid-cols-12 md:gap-10"
+      className="mt-16 grid gap-6 rounded-[clamp(20px,2.4vw,40px)] bg-surface p-6 sm:p-10 md:mt-28 md:grid-cols-12 md:gap-10"
     >
       <div className="md:col-span-5">
-        <p className="eyebrow flex items-center gap-2">
+        <p className="flex items-center gap-2 text-xs font-semibold text-muted uppercase">
           <Lock aria-hidden="true" className="size-3.5" /> Not shown here
         </p>
-        <h2 id="private-work-title" className="mt-3 text-2xl md:text-3xl">
+        <h2 id="private-work-title" className="mt-4 text-3xl md:text-4xl">
           Internal dashboards and business software
         </h2>
       </div>
-      <div className="space-y-4 text-ink-2 md:col-span-7">
+      <div className="space-y-4 text-lg leading-snug text-ink-2 md:col-span-7">
         <p>
           A good part of my work never appears on a public website. These are internal dashboards and software
           that teams use every day behind a login, so I can&apos;t share screenshots or client names.

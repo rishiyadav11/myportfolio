@@ -1,0 +1,397 @@
+/* A lit shaft with cards rising up a wall that curves out onto the floor.
+   The curve is five thin strips, each showing the next slice of the same wall. */
+.section {
+  --shaft: clamp(200px, max(32vw, min(38vw, 300px)), 600px);
+  --card-w: clamp(92px, max(12vw, min(16vw, 124px)), 210px);
+  --card-h: calc(var(--card-w) * 1.2);
+  --gap: 30svh;
+  --strip: 30px;
+  --fold: 118px;
+  --col: 12.5%;
+  --lit: #b4c8e2;
+  --glow: rgb(140 170 210 / 0.2);
+  --mid: #59697d;
+  --deep: #2e3640;
+  --streak: rgb(222 232 246 / 0.75);
+  position: relative;
+  height: 340svh;
+}
+:global(:root[data-theme="light"]) .section {
+  --lit: #7f9dc2;
+  --glow: rgb(110 145 190 / 0.25);
+  --mid: #b3c4d9;
+  --deep: #d6dfea;
+  --streak: rgb(70 95 130 / 0.6);
+}
+@media (min-width: 768px) {
+  .section {
+    --gap: 48svh;
+    --col: 19.5%;
+    height: 480svh;
+  }
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 400px;
+  perspective-origin: 50% calc(100% - var(--fold));
+}
+.wall {
+  position: absolute;
+  inset: 0 0 var(--fold);
+  overflow: hidden;
+}
+.strip {
+  position: absolute;
+  inset: calc(100% - var(--fold)) 0 auto;
+  height: calc(var(--strip) + 0.5px);
+  overflow: hidden;
+  transform-origin: 50% 0;
+  transform: translate3d(0, calc(var(--y) * var(--strip)), calc(var(--z) * var(--strip))) rotateX(var(--a));
+}
+.stripInner {
+  position: absolute;
+  inset: calc(var(--fold) - 100svh - var(--i) * var(--strip)) 0 auto;
+  height: 200svh;
+}
+
+/* The same curve upside down at the ceiling, for the shaft only. */
+.top {
+  position: absolute;
+  inset: 0;
+  perspective: 400px;
+  perspective-origin: 50% 76px;
+}
+.topStrip {
+  position: absolute;
+  inset: calc(76px - var(--strip)) 0 auto;
+  height: calc(var(--strip) + 0.5px);
+  transform-origin: 50% 100%;
+  transform: translate3d(0, calc(var(--y) * var(--strip) * -1), calc(var(--z) * var(--strip)))
+    rotateX(calc(var(--a) * -1));
+}
+
+.shaft {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--shaft);
+  margin-left: calc(var(--shaft) / -2);
+  background: linear-gradient(
+    90deg,
+    var(--lit) 0,
+    var(--lit) 1.5px,
+    color-mix(in srgb, var(--lit) 45%, var(--mid)) 2.5px,
+    var(--mid) 5%,
+    color-mix(in srgb, var(--mid) 75%, var(--deep)) 9%,
+    color-mix(in srgb, var(--mid) 88%, var(--deep)) 11.5%,
+    color-mix(in srgb, var(--mid) 30%, var(--deep)) 17%,
+    var(--deep) 38%,
+    var(--deep) 72%,
+    color-mix(in srgb, var(--mid) 40%, var(--deep)) 88%,
+    var(--mid) 97%,
+    color-mix(in srgb, var(--lit) 45%, var(--mid)) calc(100% - 2.5px),
+    var(--lit) calc(100% - 1.5px)
+  );
+}
+/* Light spilling past the edges of the shaft. */
+.glow {
+  position: absolute;
+  inset: 0 calc(50% - var(--shaft) / 2 - 90px);
+  background: linear-gradient(90deg, transparent, var(--glow) 90px, var(--glow) calc(100% - 90px), transparent);
+}
+.wall .shaft {
+  top: 76px;
+}
+.streak,
+.groove {
+  position: absolute;
+  width: 1.5px;
+  background: linear-gradient(to bottom, transparent, var(--streak));
+}
+.groove {
+  inset-block: 0;
+  background: var(--streak);
+  opacity: 0.45;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+}
+.card {
+  position: absolute;
+  top: calc(18svh + var(--row) * var(--gap));
+  left: var(--col);
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12%;
+  border-radius: clamp(10px, 1.3vw, 22px);
+  background: var(--card, #2b2b2e);
+  color: var(--on-card, #fff);
+  font-size: clamp(0.75rem, 1.25vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  transform: perspective(700px) rotateY(calc(var(--tilt) * 2)) rotate(var(--tilt));
+}
+.card[data-side="right"] {
+  left: calc(100% - var(--col));
+}
+.icon {
+  width: 46%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Fades into the page at both ends. */
+.fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--bg) 0, transparent 130px),
+    linear-gradient(to bottom, var(--bg) 40px, transparent 130px);
+}
+
+.labels {
+  position: absolute;
+  inset: calc(var(--header-h) + 12px) var(--edge) auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: inherit;
+  font-stretch: 80%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.all {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.all:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Falling kit: sized in em so the whole thing scales with the shaft. */
+.kit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: clamp(5px, min(calc(var(--shaft) / 44), 1.2svh), 12px);
+  perspective: 90em;
+  transform-style: preserve-3d;
+}
+.kit > * {
+  transform-style: preserve-3d;
+}
+.kit [data-tumble] {
+  transform-style: preserve-3d;
+}
+.float {
+  position: absolute;
+  left: var(--x);
+  top: var(--top);
+}
+.wrench {
+  --face: #e9edf2;
+  --side: #8391a2;
+  width: 13em;
+  height: 13em;
+}
+.ticket {
+  --face: #ff7a3c;
+  --side: #a8431a;
+  width: 14em;
+  height: 14em;
+}
+.brackets {
+  --face: #d4ff3f;
+  --side: #7f9c14;
+  width: 17em;
+  height: 11.7em;
+}
+.laptop {
+  width: 30em;
+  height: 20em;
+}
+.slab {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.slab i,
+.slabFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.3em;
+}
+.slab i {
+  background: #0f1114;
+  border: 0.12em solid #8b9bb0;
+  transform: translateZ(calc(var(--l) * 0.28em));
+}
+.slabFace {
+  background: linear-gradient(150deg, #3b414a, #1b1e23 60%);
+  border: 0.14em solid #cfdcec;
+  transform: translateZ(1.4em);
+}
+.slabFace svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.base {
+  transform: rotateX(48deg) translateY(4em);
+}
+.lid {
+  transform-origin: 50% 100%;
+  transform: translateY(-13.4em) translateZ(-9.8em) rotateX(-14deg);
+}
+.keys rect {
+  fill: #14161a;
+  stroke: #59657a;
+  stroke-width: 1.2;
+}
+.screen {
+  fill: #0c0e11;
+}
+.code path {
+  fill: none;
+  stroke: #dfe6ee;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.code .lime {
+  stroke: #d4ff3f;
+}
+.code .orange {
+  stroke: #ff7a3c;
+}
+
+.dialog {
+  margin: auto;
+  width: min(60rem, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100dvh - 2 * var(--edge));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-active] .streak {
+    animation: rise-by var(--t) linear var(--d) infinite;
+  }
+  .section[data-active] .float {
+    animation: bob var(--t) ease-in-out infinite alternate;
+  }
+  .dialog[open] {
+    animation: pop 0.45s var(--ease-out-expo);
+  }
+  @keyframes rise-by {
+    from {
+      transform: translateY(100svh);
+    }
+    to {
+      transform: translateY(-100svh);
+    }
+  }
+  @keyframes bob {
+    from {
+      transform: translateY(-1em) rotate(-1.5deg);
+    }
+    to {
+      transform: translateY(1em) rotate(1.5deg);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: translateY(24px) scale(0.97);
+      opacity: 0;
+    }
+  }
+}
+
+/* Without motion or scripts: a plain wrapped set of cards, no tall scroll. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .section,
+  .sticky {
+    height: auto;
+  }
+  .sticky {
+    position: relative;
+    padding: calc(var(--header-h) + 60px) var(--edge) 90px;
+  }
+  .stage,
+  .wall,
+  .track {
+    position: static;
+    perspective: none;
+  }
+  .track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 1.6vw, 24px);
+  }
+  .card,
+  .card[data-side="right"] {
+    position: static;
+    margin: 0;
+  }
+  .top,
+  .strip,
+  .shaft,
+  .glow,
+  .kit,
+  .fade {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .all {
+    display: none;
+  }
+}

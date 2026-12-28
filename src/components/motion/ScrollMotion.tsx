@@ -28,7 +28,7 @@ export function ScrollMotion() {
           const belowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
 
           const singles = gsap.utils.toArray<HTMLElement>("main [data-reveal]").filter(belowFold);
-          gsap.set(singles, { opacity: 0, y: 32 });
+          if (singles.length) gsap.set(singles, { opacity: 0, y: 32 });
           ScrollTrigger.batch(singles, {
             start: "top 88%",
             once: true,

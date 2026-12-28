@@ -20,7 +20,6 @@ export default function ContactPage() {
   return (
     <>
     <PageMast
-      word="Hello"
       meta={["Contact", site.responseTime, site.workingHours]}
       crumbs={[{ name: "Contact", path: "/contact" }]}
       title={
@@ -31,8 +30,7 @@ export default function ContactPage() {
       intro="Hiring for a forward deployed or full-stack role? Send me the job and what your customers keep hitting. Got a business problem instead? Describe it, even if it's rough."
     />
     <Container className="pb-16 md:pb-24">
-
-      <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-10">
+      <div className="grid gap-2 md:grid-cols-12">
         <section aria-labelledby="form-title" className="md:col-span-7">
           <h2 id="form-title" className="sr-only">
             Send me a message
@@ -41,15 +39,15 @@ export default function ContactPage() {
         </section>
 
         <aside aria-labelledby="direct-title" className="md:col-span-5">
-          <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
-            <h2 id="direct-title" className="text-2xl">
+          <div className="rounded-[clamp(20px,2.4vw,40px)] bg-surface p-6 sm:p-10 md:sticky md:top-24">
+            <h2 id="direct-title" className="text-3xl md:text-4xl">
               Prefer to reach me directly?
             </h2>
-            <ul className="mt-6 space-y-5">
+            <ul className="mt-8 space-y-5">
               <li className="flex gap-3">
                 <Mail aria-hidden="true" className="mt-3 size-5 shrink-0 text-accent-text" />
                 <div>
-                  <p className="text-sm text-muted">Email</p>
+                  <p className="text-xs font-semibold text-muted uppercase">Email</p>
                   <TrackedLink href={mailtoLink()} event="email_click" className={linkClass}>
                     {site.email}
                   </TrackedLink>
@@ -58,7 +56,7 @@ export default function ContactPage() {
               <li className="flex gap-3">
                 <MessageCircle aria-hidden="true" className="mt-3 size-5 shrink-0 text-accent-text" />
                 <div>
-                  <p className="text-sm text-muted">WhatsApp</p>
+                  <p className="text-xs font-semibold text-muted uppercase">WhatsApp</p>
                   <TrackedLink href={whatsappLink()} event="whatsapp_click" className={linkClass}>
                     {site.phone.display}
                   </TrackedLink>
@@ -67,7 +65,7 @@ export default function ContactPage() {
               <li className="flex gap-3">
                 <Phone aria-hidden="true" className="mt-3 size-5 shrink-0 text-accent-text" />
                 <div>
-                  <p className="text-sm text-muted">Phone</p>
+                  <p className="text-xs font-semibold text-muted uppercase">Phone</p>
                   <TrackedLink href={telLink} event="call_click" className={linkClass}>
                     {site.phone.display}
                   </TrackedLink>
@@ -77,7 +75,7 @@ export default function ContactPage() {
                 <li className="flex gap-3">
                   <Calendar aria-hidden="true" className="mt-3 size-5 shrink-0 text-accent-text" />
                   <div>
-                    <p className="text-sm text-muted">Video call</p>
+                    <p className="text-xs font-semibold text-muted uppercase">Video call</p>
                     <TrackedLink href={site.bookingUrl} event="booking_click" className={linkClass}>
                       Book a 20-minute call
                     </TrackedLink>
@@ -90,21 +88,21 @@ export default function ContactPage() {
               <li className="flex gap-3">
                 <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted" />
                 <div>
-                  <p className="text-sm text-muted">Location</p>
+                  <p className="text-xs font-semibold text-muted uppercase">Location</p>
                   <p>Narnaul, Haryana. Working with clients across Delhi NCR and India.</p>
                 </div>
               </li>
               <li className="flex gap-3">
                 <Clock aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted" />
                 <div>
-                  <p className="text-sm text-muted">Working hours</p>
+                  <p className="text-xs font-semibold text-muted uppercase">Working hours</p>
                   <p>{site.workingHours}</p>
                 </div>
               </li>
               <li className="flex gap-3">
                 <Reply aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted" />
                 <div>
-                  <p className="text-sm text-muted">Response time</p>
+                  <p className="text-xs font-semibold text-muted uppercase">Response time</p>
                   <p>{site.responseTime}</p>
                 </div>
               </li>

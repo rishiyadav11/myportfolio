@@ -1,0 +1,288 @@
+/* The plain list is the default; the ring replaces it only when scripts run and motion is welcome. */
+.stage {
+  display: none;
+}
+.list {
+  padding: 5rem var(--edge);
+}
+
+.section {
+  position: relative;
+}
+.summary {
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .list {
+    display: none;
+  }
+  .section {
+    height: calc(var(--screens) * 100svh);
+    /* #work lands on the first project rather than on the empty stage. */
+    scroll-margin-top: calc(-50svh - 5rem);
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    overflow: hidden;
+    padding: var(--header-h) var(--edge) 0;
+  }
+  .top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* --sw is one strip, --w a whole panel along the curve, --r the radius that lets every panel fit the circle. */
+  .scene {
+    --fit: min(68vw, 46svh);
+    --sw: calc(var(--fit) / var(--slices));
+    --w: calc(var(--sw) * var(--slices));
+    --shade: color-mix(in srgb, var(--bg) 66%, transparent);
+    --r: calc(var(--w) * var(--count) / (6.2832 * var(--fill)));
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    perspective: calc(var(--w) * 3.4);
+  }
+  /* Whole-pixel strips keep the screenshot lined up across the joins. */
+  @supports (width: round(down, 1px, 1px)) {
+    .scene {
+      --sw: round(down, var(--fit) / var(--slices), 1px);
+    }
+  }
+  .flight,
+  .tilt,
+  .ring,
+  .panel,
+  .slice {
+    transform-style: preserve-3d;
+  }
+  .flight,
+  .tilt,
+  .ring {
+    width: 0;
+    height: 0;
+  }
+  .flight {
+    transform: translate3d(110vw, 6vh, 0);
+    will-change: transform;
+  }
+  .tilt {
+    transform: translate3d(0, calc(var(--w) * -0.07), calc(var(--r) * -1)) rotateZ(-6deg) rotateX(-7deg);
+  }
+  .ring {
+    will-change: transform;
+  }
+  .panel {
+    position: absolute;
+    width: 0;
+    height: 0;
+    transform: rotateY(calc(var(--i) * 360deg / var(--count)));
+    -webkit-user-drag: none;
+  }
+  .slice {
+    position: absolute;
+    width: calc(var(--sw) * 1.12);
+    height: calc(var(--w) * 0.625);
+    margin: calc(var(--w) * -0.3125) 0 0 calc(var(--sw) * -0.5);
+    background: var(--shot) calc(var(--s) * var(--sw) * -1) 0 / var(--w) 100% no-repeat var(--surface-2);
+    backface-visibility: hidden;
+    transform-origin: calc(var(--sw) / 2) 50%;
+    /* The last small turn laps each strip under the next, like roof tiles, so no gap shows at the joins. */
+    transform: rotateY(
+        calc((var(--s) + 0.5 - var(--slices) / 2) * 360deg * var(--fill) / var(--count) / var(--slices))
+      )
+      translateZ(var(--r)) rotateY(0.8deg);
+  }
+  /* The inside of the ring: the same strip seen from behind, dimmed so the front panel leads. */
+  .slice::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(var(--shade), var(--shade)),
+      var(--shot) calc(var(--s) * var(--sw) * -1) 0 / var(--w) 100% no-repeat var(--surface-2);
+    transform: rotateY(180deg) scaleX(-1);
+    backface-visibility: hidden;
+  }
+  .slice:first-child {
+    border-radius: 0.6rem 0 0 0.6rem;
+  }
+  .slice:last-child {
+    width: var(--sw);
+    border-radius: 0 0.6rem 0.6rem 0;
+  }
+  .shadow {
+    position: absolute;
+    top: calc(50% + var(--w) * 0.33);
+    left: 50%;
+    width: calc(var(--w) * 2.2);
+    height: calc(var(--w) * 0.26);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.3), transparent);
+  }
+  :global(:root[data-theme="light"]) .shadow {
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.12), transparent);
+  }
+
+  .open {
+    position: absolute;
+    top: calc(50% + var(--w) * 0.14);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0.35rem 0.35rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 99px;
+    background: rgb(50 50 54 / 0.85);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translate(-50%, 40%) rotate(-6deg);
+    transition:
+      opacity 0.3s,
+      transform 0.5s var(--ease-out-expo);
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .scene:has(.panel:hover) .open[data-on="true"] {
+      opacity: 1;
+      transform: translate(-50%, 0) rotate(-6deg);
+    }
+  }
+
+  .bottom {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+  }
+  .infos {
+    display: grid;
+    transition: opacity 0.4s;
+  }
+  .info {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      visibility 0s 0.25s;
+  }
+  .info[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.5s 0.15s,
+      transform 0.8s var(--ease-out-expo) 0.15s;
+  }
+  .name {
+    font-size: clamp(1.75rem, 135vw / var(--len), 11.5vw);
+    line-height: 1;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+  .tab {
+    flex: none;
+    min-width: 1.6rem;
+    min-height: 2.75rem;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .tab[aria-current] {
+    color: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tab:hover {
+      color: var(--ink);
+    }
+  }
+  .tab[aria-current] {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .tab > span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-bottom: 0.35rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.5s var(--ease-out-expo);
+  }
+  .tab[aria-current] > span {
+    background-size: 100% 2px;
+  }
+  .tab b {
+    font-stretch: 125%;
+    font-weight: 600;
+  }
+  .tab:not([aria-current]) .tabName {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .scene {
+      --fit: min(43vw, 66svh);
+    }
+    .info {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .name {
+      /* One line, however long the name is. */
+      font-size: min(7vw, 88vw / var(--len));
+      white-space: nowrap;
+    }
+    .tabs {
+      gap: 1.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .tab:not([aria-current]) .tabName {
+      display: inline;
+    }
+  }
+  /* Short laptops: give the ring the room. */
+  @media (min-width: 768px) and (max-height: 740px) {
+    .scene {
+      --fit: min(43vw, 60svh);
+    }
+    .bottom {
+      padding-top: 0.4rem;
+    }
+    .tabs {
+      margin-top: 0;
+    }
+  }
+}

@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost";
 
-/** Button styles live in globals.css (.btn, .btn-primary…): squared, with an accent wipe on hover. */
+/** Button styles live in globals.css (.btn, .btn-primary…): pills with a colour wipe on hover. */
 export const buttonClass = (variant: Variant = "primary", className = "") =>
   `btn btn-${variant} ${className}`;
 

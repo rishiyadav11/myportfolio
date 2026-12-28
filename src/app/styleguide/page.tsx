@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Style Guide",
   description:
-    "Internal style guide for rishiyadav.space: colour tokens, the Fraunces, Source Sans 3 and JetBrains Mono type pairing, type scale and core components.",
+    "Internal style guide for rishiyadav.space: colour tokens, Archivo at two widths, type scale and core components.",
   path: "/styleguide",
   noindex: true,
 });
@@ -63,8 +63,8 @@ const sampleFaq = [
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-12 md:py-16">
-      <h2 id={`${id}-title`} className="mb-8 text-3xl md:text-4xl">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-12 md:py-20">
+      <h2 id={`${id}-title`} className="mb-8 text-3xl md:text-6xl">
         {title}
       </h2>
       {children}
@@ -75,45 +75,43 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 export default function StyleguidePage() {
   const sample = projects[0];
   return (
-    <Container className="pt-10 pb-16 md:pt-14">
+    <Container className="pt-4 pb-16 md:pt-8">
       <Breadcrumbs items={[{ name: "Style guide", path: "/styleguide" }]} />
-      <p className="eyebrow mb-3">Internal · not indexed</p>
-      <h1 className="text-4xl md:text-5xl">Style guide</h1>
+      <p className="eyebrow mt-8 md:mt-14">Internal · not indexed</p>
+      <h1 className="mt-5 text-[clamp(2.5rem,7.2vw,8.5rem)] leading-none">Style guide</h1>
       <div className="prose mt-6 text-lg">
         <p>
-          The site should feel like a calm, careful consultancy: easy to read, quietly confident, and trustworthy enough
-          for a hospital or an investment firm. Every choice below serves that.
+          The site should feel bold and direct: near-black pages, very large type, one loud colour and real project
+          screenshots doing the talking.
         </p>
         <p>
-          <strong>Forest-green accent.</strong> Green reads as calm and dependable, and it sets the site apart from the
-          default tech blue. It&apos;s used sparingly: primary buttons, links and small highlights.
+          <strong>Lime accent.</strong> Used for primary buttons, numerals and small highlights. On light pages, small
+          text uses the darker <code>--accent-text</code> instead, because lime on white is unreadable.
         </p>
         <p>
-          <strong>Fraunces for headings.</strong> An editorial display serif with real character. It is used with
-          restraint, at medium weight, for headings only.
+          <strong>Archivo, extra-wide, for headings.</strong> Set at 125% width with tight letter spacing.
         </p>
         <p>
-          <strong>Source Sans 3 for body text.</strong> Very readable at 17–18px on phones and desktops, with an
-          even, neutral tone that doesn&apos;t compete with the headings.
+          <strong>Archivo, condensed, for everything else.</strong> The same family at 80% width for the interface and
+          short text, and 95% for long articles.
         </p>
         <p>
-          <strong>JetBrains Mono for labels.</strong> Small uppercase labels, dates and stack names. It adds precision
-          without turning the site into a code editor.
+          <strong>JetBrains Mono for code.</strong> Code samples only, not labels.
         </p>
       </div>
 
       <Block id="colour" title="Colour">
         <p className="mb-6 max-w-2xl text-ink-2">
-          All colours are CSS variables, with a separate set for dark mode. Components use Tailwind utilities mapped to
+          All colours are CSS variables, dark by default with a separate light set. Components use Tailwind utilities mapped to
           them (for example <code className="font-mono text-sm">bg-surface</code>,{" "}
           <code className="font-mono text-sm">text-muted</code>), never raw hex values.
         </p>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {swatches.map((s) => (
-            <li key={s.name} className="overflow-hidden rounded-xl border border-line bg-surface">
+            <li key={s.name} className="overflow-hidden rounded-3xl bg-surface">
               <div className="h-20 border-b border-line" style={{ background: `var(${s.name})` }} aria-hidden="true" />
               <div className="p-3">
-                <p className="font-mono text-sm text-ink">{s.name}</p>
+                <p className="text-sm font-semibold text-ink">{s.name}</p>
                 <p className="text-sm text-muted">{s.use}</p>
               </div>
             </li>
@@ -123,20 +121,20 @@ export default function StyleguidePage() {
 
       <Block id="type" title="Typography">
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-line bg-surface p-6">
+          <div className="rounded-3xl bg-surface p-6">
             <p className="eyebrow">Display · font-display</p>
-            <p className="mt-3 font-display text-4xl">Fraunces</p>
+            <p className="mt-3 font-display text-4xl">Archivo 125%</p>
             <p className="mt-2 font-display text-lg text-ink-2">Fast, reliable websites for growing businesses.</p>
           </div>
-          <div className="rounded-xl border border-line bg-surface p-6">
+          <div className="rounded-3xl bg-surface p-6">
             <p className="eyebrow">Body · font-sans</p>
-            <p className="mt-3 font-sans text-4xl font-semibold">Source Sans 3</p>
+            <p className="mt-3 font-sans text-4xl font-semibold">Archivo 80%</p>
             <p className="mt-2 text-ink-2">You get a written scope and a fixed quote before any work starts.</p>
           </div>
-          <div className="rounded-xl border border-line bg-surface p-6">
-            <p className="eyebrow">Labels · font-mono</p>
+          <div className="rounded-3xl bg-surface p-6">
+            <p className="eyebrow">Code · font-mono</p>
             <p className="mt-3 font-mono text-3xl">JetBrains Mono</p>
-            <p className="mt-2 font-mono text-sm text-ink-2">Next.js · PostgreSQL · 15 Oct 2026</p>
+            <p className="mt-2 font-mono text-sm text-ink-2">npm run build</p>
           </div>
         </div>
 
@@ -144,17 +142,17 @@ export default function StyleguidePage() {
         <ul className="divide-y divide-line border-y border-line">
           {scale.map((s) => (
             <li key={s.cls} className="grid gap-2 py-4 md:grid-cols-12 md:items-baseline">
-              <div className="font-mono text-xs text-muted md:col-span-3">
+              <div className="text-sm text-muted md:col-span-3">
                 {s.cls} · {s.size}
                 <br />
                 {s.role}
               </div>
-              <p className={`${s.cls} truncate font-display md:col-span-9`}>Websites that load fast</p>
+              <p className={`${s.cls} truncate font-display font-semibold md:col-span-9`}>Websites that load fast</p>
             </li>
           ))}
         </ul>
         <p className="mt-6 max-w-2xl text-ink-2">
-          The <code className="font-mono text-sm">.eyebrow</code> class gives the small uppercase mono label used above
+          The <code className="font-mono text-sm">.eyebrow</code> class gives the small uppercase label used above
           headings: <span className="eyebrow">Like this</span>.
         </p>
       </Block>
@@ -181,7 +179,6 @@ export default function StyleguidePage() {
             <ScreenshotFrame
               src={sample.screenshots.desktop}
               alt={sample.screenshots.desktopAlt}
-              url={sample.url}
               className="md:col-span-9"
               sizes="(min-width: 1200px) 860px, (min-width: 768px) 75vw, 100vw"
             />
@@ -196,7 +193,7 @@ export default function StyleguidePage() {
       )}
 
       <Block id="faq" title="FAQ">
-        <div className="max-w-3xl">
+        <div className="lg:ml-[33.33%]">
           <FAQ items={sampleFaq} schema={false} />
         </div>
       </Block>

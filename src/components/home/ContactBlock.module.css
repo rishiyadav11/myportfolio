@@ -1,0 +1,31 @@
+.link {
+  display: block;
+  text-align: center;
+}
+.scene {
+  display: grid;
+  place-items: center;
+  font-size: clamp(116px, 16.5vw, 290px);
+  perspective: 5em;
+}
+.turn,
+.spin {
+  display: block;
+  transform-style: preserve-3d;
+}
+.turn {
+  transform: rotateY(-24deg) rotateX(6deg);
+}
+.glyph {
+  width: 1em;
+  height: 1em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spin {
+    transition: transform 1.1s var(--ease-out-expo);
+  }
+  .link:hover .spin,
+  .link:focus-visible .spin {
+    transform: rotateY(180deg) rotateY(180deg);
+  }
+}

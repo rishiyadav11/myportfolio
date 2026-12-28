@@ -145,17 +145,17 @@ export default function DelhiPage() {
         title="How a project runs without anyone commuting"
         intro="Distance doesn't slow a website project down. Unclear decisions do. This process keeps decisions small, written down and quick to make."
       >
-        <ol className="divide-y divide-line border-y border-line">
+        <ol className="divide-y divide-line">
           {remoteSteps.map((s, i) => (
-            <li key={s.title} className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
-              <div className="flex items-baseline gap-4 md:col-span-4">
-                <span className="font-mono text-sm text-accent-text">{String(i + 1).padStart(2, "0")}</span>
+            <li key={s.title} className="grid gap-2 py-6 md:py-9 md:grid-cols-12 md:gap-8">
+              <div className="flex items-start gap-5 md:col-span-4">
+                <span className="w-10 shrink-0 font-display text-5xl leading-none font-semibold text-accent-text md:w-14 md:text-6xl">{i + 1}</span>
                 <div>
-                  <h3 className="text-xl">{s.title}</h3>
-                  <p className="eyebrow mt-1">{s.time}</p>
+                  <h3 className="text-2xl">{s.title}</h3>
+                  <p className="mt-1 text-xs font-semibold text-muted uppercase">{s.time}</p>
                 </div>
               </div>
-              <p className="text-ink-2 md:col-span-8">{s.text}</p>
+              <p className="text-lg text-ink-2 md:col-span-8">{s.text}</p>
             </li>
           ))}
         </ol>
@@ -169,21 +169,21 @@ export default function DelhiPage() {
         id="response"
         eyebrow="Response times"
         title="When you can expect to hear back"
-        className="border-t border-line bg-surface-2"
+        panel
       >
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="text-xl">Messages and email</h3>
+        <div className="grid gap-2 md:grid-cols-3">
+          <div className="rounded-3xl bg-surface p-6">
+            <h3 className="text-2xl">Messages and email</h3>
             <p className="mt-2 text-ink-2">{site.responseTime} Working hours are {site.workingHours}.</p>
           </div>
-          <div className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="text-xl">During a project</h3>
+          <div className="rounded-3xl bg-surface p-6">
+            <h3 className="text-2xl">During a project</h3>
             <p className="mt-2 text-ink-2">
               A weekly WhatsApp update without you having to ask, plus a call whenever a decision needs one.
             </p>
           </div>
-          <div className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="text-xl">If something breaks</h3>
+          <div className="rounded-3xl bg-surface p-6">
+            <h3 className="text-2xl">If something breaks</h3>
             <p className="mt-2 text-ink-2">
               Message me on WhatsApp with a screenshot. If I can&apos;t look at it the same day, I&apos;ll tell you
               when I can, rather than leave you guessing.
@@ -205,14 +205,14 @@ export default function DelhiPage() {
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div>
-            <h3 className="text-xl">Choose an agency if</h3>
+            <h3 className="text-2xl">Choose an agency if</h3>
             <p className="mt-2 text-ink-2">
               you need branding, ads, social media and the website handled together, you have a very large build
               that needs several developers at once, or your company requires formal vendor processes.
             </p>
           </div>
           <div>
-            <h3 className="text-xl">I&apos;m a good fit if</h3>
+            <h3 className="text-2xl">I&apos;m a good fit if</h3>
             <p className="mt-2 text-ink-2">
               you want a fast, well-built website or web app, you prefer talking directly to the person doing the
               work, and you value clear scope and price over a large team.
@@ -225,31 +225,30 @@ export default function DelhiPage() {
         id="who"
         eyebrow="Who I work with"
         title="NCR businesses I'm most useful to"
-        className="border-t border-line"
       >
         <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">
           <li>
-            <h3 className="text-xl">Financial-services firms</h3>
+            <h3 className="text-2xl">Financial-services firms</h3>
             <p className="mt-2 text-ink-2">
               Calm, careful sites with the disclosure pages your registration requires, a privacy policy and proper
               security headers.
             </p>
           </li>
           <li>
-            <h3 className="text-xl">Clinics and diagnostic centres</h3>
+            <h3 className="text-2xl">Clinics and diagnostic centres</h3>
             <p className="mt-2 text-ink-2">
               Doctor and service pages patients can follow, and enquiry forms that reach the front desk.
             </p>
           </li>
           <li>
-            <h3 className="text-xl">Startups and product teams</h3>
+            <h3 className="text-2xl">Startups and product teams</h3>
             <p className="mt-2 text-ink-2">
               Dashboards, internal tools and AI features in Next.js, Node.js or FastAPI, built to hand over to
               your own team later.
             </p>
           </li>
           <li>
-            <h3 className="text-xl">Brands and retailers</h3>
+            <h3 className="text-2xl">Brands and retailers</h3>
             <p className="mt-2 text-ink-2">
               Shopify and custom stores that load fast on phones, plus migrations off slow page-builder sites.
             </p>
@@ -263,7 +262,7 @@ export default function DelhiPage() {
           eyebrow="Recent work"
           title="Projects you can check"
           intro="An AI tool, a coaching institute and an eye hospital. The same remote process applies whether your office is in Narnaul or Noida."
-          className="border-t border-line bg-surface-2"
+          panel
         >
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             {work.map((p) => (
@@ -284,8 +283,8 @@ export default function DelhiPage() {
         </Section>
       )}
 
-      <Section id="faq" eyebrow="FAQ" title="Questions from NCR companies" className="border-t border-line">
-        <div className="max-w-3xl">
+      <Section id="faq" eyebrow="FAQ" title="Questions from NCR companies">
+        <div className="lg:ml-[33.33%]">
           <FAQ items={delhiFaqs} />
         </div>
       </Section>

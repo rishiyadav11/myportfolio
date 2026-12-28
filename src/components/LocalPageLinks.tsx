@@ -15,18 +15,18 @@ export function LocalPageLinks({ current }: { current: string }) {
   return (
     <section aria-labelledby="related-title" className="pb-4">
       <Container>
-        <div className="border-t border-line pt-10">
-          <h2 id="related-title" className="eyebrow">
+        <div className="pt-10">
+          <h2 id="related-title" className="eyebrow font-stretch-[80%]">
             Related pages
           </h2>
-          <ul className="mt-5 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="group flex min-h-11 items-center gap-2 text-ink-2 hover:text-ink"
+                  className="group flex h-full min-h-16 flex-row-reverse items-center justify-between gap-3 rounded-3xl bg-surface px-6 py-4 font-semibold text-ink no-underline transition-colors hover:bg-accent hover:text-accent-ink"
                 >
-                  <ArrowRight aria-hidden="true" className="size-4 text-accent-text transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:-rotate-45" />
                   {l.label}
                 </Link>
               </li>

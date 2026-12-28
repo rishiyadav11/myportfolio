@@ -29,16 +29,17 @@ export function CTASection({
       : "Send me the role and the problem your customers keep hitting. I'll tell you how I'd start on it.");
 
   return (
-    <section className="border-t-[1.5px] border-ink py-20 md:py-28" aria-labelledby="cta-title">
-      <Container className="grid gap-10 md:grid-cols-12 md:items-end">
-        <div data-reveal className="md:col-span-7">
-          <h2 id="cta-title" className="text-4xl md:text-6xl">
-            {heading}
-          </h2>
-          <p className="mt-5 max-w-xl text-lg text-ink-2">{body}</p>
-          <p className="mt-3 text-sm text-muted">{site.responseTime}</p>
-        </div>
-        <div data-reveal className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+    <section className="py-20 md:py-36" aria-labelledby="cta-title">
+      <Container>
+        <h2 data-reveal id="cta-title" className="max-w-[16ch] text-[clamp(2.5rem,7.2vw,8.5rem)] leading-[0.98]">
+          {heading}
+        </h2>
+        <div data-reveal className="mt-8 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
+          <div className="md:order-last md:col-span-5 md:col-start-8">
+            <p className="text-lg leading-snug md:text-2xl">{body}</p>
+            <p className="mt-3 text-sm text-muted">{site.responseTime}</p>
+          </div>
+          <div className="flex flex-wrap gap-2 md:col-span-7">
           {client ? (
             <>
               <Magnetic>
@@ -83,6 +84,7 @@ export function CTASection({
               </TrackedLink>
             </>
           )}
+          </div>
         </div>
       </Container>
     </section>

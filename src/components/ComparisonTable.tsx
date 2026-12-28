@@ -14,16 +14,16 @@ export function ComparisonTable({
 }) {
   return (
     <div>
-      <div className="hidden overflow-hidden rounded-xl border border-line bg-surface md:block">
+      <div className="hidden overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-surface p-4 md:block">
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">{caption}</caption>
           <thead>
-            <tr className="border-b border-line bg-surface-2">
-              <th scope="col" className="eyebrow w-1/5 px-6 py-4 font-normal">
+            <tr className="border-b border-line">
+              <th scope="col" className="w-1/5 px-6 py-5">
                 <span className="sr-only">Aspect</span>
               </th>
               {columns.map((c) => (
-                <th key={c} scope="col" className="px-6 py-4 font-semibold text-ink">
+                <th key={c} scope="col" className="px-6 py-5 font-display text-xl font-semibold text-ink">
                   {c}
                 </th>
               ))}
@@ -46,14 +46,14 @@ export function ComparisonTable({
         </table>
       </div>
 
-      <div className="space-y-4 md:hidden">
+      <div className="space-y-2 md:hidden">
         {rows.map((row) => (
-          <div key={row.label} className="rounded-xl border border-line bg-surface p-5">
+          <div key={row.label} className="rounded-3xl bg-surface p-6">
             <h3 className="text-lg">{row.label}</h3>
             <dl className="mt-3 space-y-3">
               {row.cells.map((cell, i) => (
                 <div key={columns[i]}>
-                  <dt className="eyebrow">{columns[i]}</dt>
+                  <dt className="text-xs font-semibold text-muted uppercase">{columns[i]}</dt>
                   <dd className="mt-1 text-ink-2">{cell}</dd>
                 </div>
               ))}

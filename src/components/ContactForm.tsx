@@ -27,7 +27,7 @@ const fieldOrder: ContactField[] = [
 ];
 
 const inputClass =
-  "mt-2 block min-h-11 w-full rounded-lg border border-line-strong bg-bg px-3 py-2.5 text-ink placeholder:text-muted aria-[invalid=true]:border-danger";
+  "mt-2 block min-h-13 w-full rounded-2xl border border-line-strong bg-bg px-4 py-3 text-ink transition-colors hover:border-ink placeholder:text-muted aria-[invalid=true]:border-danger";
 
 function Field({
   id,
@@ -98,9 +98,9 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="rounded-xl border border-line bg-surface p-6 sm:p-8" role="status">
+      <div className="rounded-[clamp(20px,2.4vw,40px)] bg-surface p-6 sm:p-10" role="status">
         <CheckCircle2 aria-hidden="true" className="size-8 text-success" />
-        <h2 ref={thanksRef} tabIndex={-1} className="mt-4 text-2xl md:text-3xl">
+        <h2 ref={thanksRef} tabIndex={-1} className="mt-6 text-3xl md:text-5xl">
           Thank you. Your message is on its way.
         </h2>
         <p className="mt-4 text-ink-2">Here’s what happens next:</p>
@@ -128,7 +128,7 @@ export function ContactForm() {
     <div>
       <div aria-live="polite" role="status">
         {state.status === "error" && (
-          <div className="mb-6 rounded-xl border border-danger bg-surface p-4 sm:p-5">
+          <div className="mb-6 rounded-3xl border border-danger bg-surface p-5 sm:p-6">
             <p className="font-semibold text-ink">{state.message}</p>
             {state.fallback && (
               <div className="mt-4 flex flex-wrap gap-3">
@@ -150,7 +150,7 @@ export function ContactForm() {
         action={formAction}
         noValidate
         aria-busy={pending}
-        className="space-y-6"
+        className="space-y-6 rounded-[clamp(20px,2.4vw,40px)] bg-surface p-5 sm:p-10"
       >
         <p className="text-sm text-muted">
           Fields marked <span className="text-danger">*</span> are required.

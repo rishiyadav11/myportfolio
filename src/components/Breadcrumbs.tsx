@@ -6,7 +6,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
   const all = [{ name: "Home", path: "/" }, ...items];
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
+    <nav aria-label="Breadcrumb" className="text-xs font-semibold text-muted uppercase">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {all.map((item, i) => {
           const last = i === all.length - 1;

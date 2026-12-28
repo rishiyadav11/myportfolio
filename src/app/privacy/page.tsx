@@ -19,12 +19,13 @@ const LAST_UPDATED = "15 Oct 2026";
 export default function PrivacyPage() {
   const grievanceMail = mailtoLink("Privacy request");
   return (
-    <Container className="pt-10 pb-16 md:pt-14 md:pb-24">
+    <Container className="pt-4 pb-16 md:pt-8 md:pb-24">
       <Breadcrumbs items={[{ name: "Privacy", path: "/privacy" }]} />
-      <p className="eyebrow mb-3">Last updated {LAST_UPDATED}</p>
-      <h1 className="text-4xl md:text-5xl">Privacy policy</h1>
+      <p className="eyebrow mt-8 md:mt-14">Last updated {LAST_UPDATED}</p>
+      <h1 className="mt-5 text-[clamp(2.5rem,7.2vw,8.5rem)] leading-none md:mt-8">Privacy policy</h1>
 
-      <div className="prose mt-8">
+      <div className="mt-10 md:mt-24 md:ml-[33.33%]">
+      <div className="prose">
         <p>
           This policy explains what personal data this website collects, why, who it is shared with, and what you can
           do about it. It is written with India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act) in mind. If
@@ -146,6 +147,7 @@ export default function PrivacyPage() {
           If I change how data is handled, I&apos;ll update this page and the date at the top. Significant changes will
           also be noted here.
         </p>
+      </div>
       </div>
     </Container>
   );

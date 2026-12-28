@@ -13,13 +13,13 @@ export function ProjectProof({ metrics = [], testimonial }: Pick<Project, "metri
           {metrics.slice(0, 3).map((m) => (
             <div key={m.label} className="flex flex-col-reverse">
               <dt className="text-sm text-muted">{m.label}</dt>
-              <dd className="font-display text-2xl leading-tight font-bold text-ink tabular-nums">{m.value}</dd>
+              <dd className="font-display text-2xl leading-tight font-semibold text-ink tabular-nums">{m.value}</dd>
             </div>
           ))}
         </dl>
       )}
       {testimonial && (
-        <figure className="border-l-2 border-accent pl-4">
+        <figure className="rounded-2xl bg-surface p-5">
           <blockquote className="text-ink-2">
             <p>&ldquo;{testimonial.quote}&rdquo;</p>
           </blockquote>

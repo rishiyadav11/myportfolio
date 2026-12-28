@@ -7,7 +7,7 @@ export function AuthorBox() {
   return (
     <aside
       aria-label="About the author"
-      className="flex items-start gap-4 rounded-xl border border-line bg-surface p-5 sm:gap-5 sm:p-6"
+      className="flex items-start gap-4 rounded-3xl bg-surface p-6 sm:gap-6 sm:p-8"
     >
       <Image
         src={site.photo.src}
@@ -18,8 +18,8 @@ export function AuthorBox() {
         className="size-16 shrink-0 rounded-full object-cover"
       />
       <div>
-        <p className="font-semibold text-ink">Written by {site.name}</p>
-        <p className="mt-1 text-ink-2">
+        <p className="font-display text-xl leading-tight font-semibold text-ink">Written by {site.name}</p>
+        <p className="mt-2 text-ink-2">
           Forward deployed engineer from India. I work with the people who have the problem,
           then build and ship the fix.
         </p>

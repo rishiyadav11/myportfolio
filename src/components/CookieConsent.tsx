@@ -50,15 +50,15 @@ export function CookieConsent() {
         <div
           role="region"
           aria-label="Cookie consent"
-          className="print:hidden fixed inset-x-3 bottom-3 z-50 max-w-md rounded-xl border border-line bg-surface p-4 shadow-card sm:left-auto sm:right-4"
+          className="print:hidden fixed inset-x-3 bottom-3 z-50 rounded-3xl bg-surface-2 p-4 shadow-card sm:right-auto sm:left-1/2 sm:flex sm:w-max sm:max-w-[calc(100vw-2rem)] sm:-translate-x-1/2 sm:items-center sm:gap-5 sm:rounded-full sm:py-1.5 sm:pr-1.5 sm:pl-6"
         >
-          <p className="text-sm text-ink-2">
+          <p className="text-sm leading-snug text-ink-2">
             I use Google Analytics to see which pages are useful. No ads, no selling data.{" "}
             <Link href="/privacy" className="underline">
               Privacy policy
             </Link>
           </p>
-          <div className="mt-3 flex gap-2">
+          <div className="mt-2.5 flex shrink-0 gap-2 sm:mt-0">
             <button
               type="button"
               onClick={() => write("granted")}

@@ -49,7 +49,7 @@ export function MobileMenu() {
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((o) => !o)}
-        className="relative z-50 inline-flex size-11 items-center justify-center rounded-md bg-ink text-bg"
+        className="relative z-50 inline-flex size-11 items-center justify-center rounded-full bg-surface-2 text-ink"
       >
         {open ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
       </button>
@@ -66,10 +66,10 @@ export function MobileMenu() {
                 <Link
                   href={item.href}
                   aria-current={pathname === item.href ? "page" : undefined}
-                  className="rise-in flex min-h-16 items-baseline gap-4 py-3 font-display text-[2.5rem] leading-none font-bold tracking-tight text-ink no-underline aria-[current=page]:text-accent-text"
+                  className="rise-in flex min-h-16 items-baseline gap-4 py-3 font-display text-4xl leading-none font-semibold text-ink no-underline aria-[current=page]:text-accent-text"
                   style={{ "--i": i } as React.CSSProperties}
                 >
-                  <span className="font-mono text-xs font-normal text-muted">0{i + 1}</span>
+                  <span className="font-sans text-sm tracking-normal [font-stretch:80%] text-muted">0{i + 1}</span>
                   {item.label}
                 </Link>
               </li>

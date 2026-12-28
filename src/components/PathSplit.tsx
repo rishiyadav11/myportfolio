@@ -17,16 +17,16 @@ const paths = [
   },
 ] as const;
 
-/** The two paths under the home hero: large rows that invert on hover. */
+/** The two paths under the home hero: large panels that invert on hover. */
 export function PathSplit({ className = "" }: { className?: string }) {
   return (
     <nav aria-label="Choose where to start" className={className} style={{ "--d": "800ms" } as React.CSSProperties}>
-      <ul className="grid border-y-[1.5px] border-ink md:grid-cols-2">
-        {paths.map((p, i) => (
-          <li key={p.href} className={i === 1 ? "border-t-[1.5px] border-ink md:border-t-0 md:border-l-[1.5px]" : ""}>
+      <ul className="grid gap-2 md:grid-cols-2">
+        {paths.map((p) => (
+          <li key={p.href}>
             <Link
               href={p.href}
-              className="group relative isolate flex h-full items-center justify-between gap-6 overflow-hidden px-1 py-6 no-underline md:px-6 md:py-5"
+              className="group relative isolate flex h-full items-center justify-between gap-6 overflow-hidden rounded-3xl bg-surface p-6 no-underline md:p-8"
             >
               <span
                 aria-hidden="true"
@@ -36,7 +36,7 @@ export function PathSplit({ className = "" }: { className?: string }) {
                 <span className="block text-sm font-semibold text-accent-text transition-colors group-hover:text-accent">
                   {p.label}
                 </span>
-                <span className="mt-1.5 block font-display text-2xl leading-tight font-bold tracking-tight md:text-3xl">
+                <span className="mt-1.5 block font-display text-2xl leading-tight font-semibold md:text-3xl">
                   {p.title}
                 </span>
                 <span className="mt-2 block text-[0.9375rem] text-ink-2 transition-colors group-hover:text-bg/75">
@@ -45,7 +45,7 @@ export function PathSplit({ className = "" }: { className?: string }) {
               </span>
               <span
                 aria-hidden="true"
-                className="flex size-12 shrink-0 items-center justify-center rounded-md bg-accent text-accent-ink transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-45"
+                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-45"
               >
                 <ArrowRight className="size-5" />
               </span>

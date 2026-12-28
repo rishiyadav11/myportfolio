@@ -4,7 +4,7 @@ import type { MouseEvent } from "react";
 import { Moon, Sun } from "lucide-react";
 
 /**
- * Flips between light and dark, overriding the OS preference.
+ * Flips between light and dark, starting from dark.
  * Where the View Transitions API exists, the new theme spreads out in a circle from
  * the button; otherwise (or with reduced motion) it switches instantly.
  * The initial theme is applied by an inline script in the root layout to avoid a flash.
@@ -12,9 +12,7 @@ import { Moon, Sun } from "lucide-react";
 export function ThemeToggle() {
   function apply() {
     const root = document.documentElement;
-    const current =
-      root.dataset.theme ??
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const current = root.dataset.theme ?? "dark";
     const next = current === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {
@@ -46,7 +44,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle dark mode"
-      className="inline-flex size-11 items-center justify-center rounded-md text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
+      className="inline-flex size-11 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
     >
       <Sun aria-hidden="true" className="theme-icon-sun size-5" />
       <Moon aria-hidden="true" className="theme-icon-moon size-5" />

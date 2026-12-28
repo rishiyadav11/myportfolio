@@ -15,16 +15,16 @@ type Props = {
   label?: string;
 };
 
-const BASE = 70; // condensed resting width
-const PEAK = 125; // widest the axis allows
+const BASE = 125; // extra-wide resting width
+const PEAK = 62; // narrowest the axis allows, under the cursor
 const RADIUS = 260; // px: how far the cursor's pull reaches
 
 /**
- * Huge capitals that breathe. Each letter sits on the font's width axis:
- *   - on load, letters arrive stretched wide and settle condensed (CSS, so no JS wait);
- *   - with a mouse, letters near the cursor swell wide, like a lens passing over them;
+ * Huge letters that breathe. Each letter sits on the font's width axis:
+ *   - on load, letters arrive condensed and settle wide (CSS, so no JS wait);
+ *   - with a mouse, letters near the cursor squeeze narrow;
  *   - on touch screens, a single wave runs through the word after it lands, and again on tap.
- * Reduced motion: static, condensed type.
+ * Reduced motion: static type.
  */
 export function KineticText({ lines, className = "", lineClassName = "", as = "div", id, label }: Props) {
   const root = useRef<HTMLElement>(null);
@@ -78,7 +78,7 @@ export function KineticText({ lines, className = "", lineClassName = "", as = "d
           gsap
             .timeline({ delay })
             .to(state, {
-              w: PEAK - 15,
+              w: PEAK + 20,
               duration: 0.45,
               ease: "power2.out",
               stagger: { each: 0.05 },

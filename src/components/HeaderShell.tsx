@@ -1,43 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 /**
- * Sticky wrapper for the floating header. Slides up out of view when scrolling down
- * and back in when scrolling up. Always visible near the top of the page and while
- * anything inside it has keyboard focus.
+ * Transparent sticky bar with a fade behind it so content can scroll underneath.
+ * It takes no space in the flow. Case studies carry their own bar, so it hides there.
  */
 export function HeaderShell({ children }: { children: ReactNode }) {
-  const [hidden, setHidden] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    let lastY = window.scrollY;
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const focusedInside = ref.current?.contains(document.activeElement);
-        if (y < 120 || focusedInside) setHidden(false);
-        else if (Math.abs(y - lastY) > 6) setHidden(y > lastY);
-        lastY = y;
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+  const pathname = usePathname();
+  if (/^\/work\/.+/.test(pathname)) return null;
   return (
-    <header
-      ref={ref}
-      onFocus={() => setHidden(false)}
-      className={`sticky top-3 z-40 mx-3 transition-transform duration-500 ease-[var(--ease-out-expo)] md:mx-5 ${
-        hidden ? "-translate-y-[calc(100%+1rem)]" : ""
-      }`}
-    >
+    <header className="pointer-events-none sticky top-0 z-40 h-(--header-h) before:absolute before:inset-x-0 before:top-0 before:-bottom-6 before:-z-10 before:bg-linear-to-b before:from-bg before:from-40% before:to-transparent">
       {children}
     </header>
   );

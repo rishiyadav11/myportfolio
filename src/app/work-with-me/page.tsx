@@ -183,19 +183,19 @@ export default function WorkWithMePage() {
         title="Businesses where the website has a real job to do"
         intro="Most of my clients are not tech companies. They run a clinic, an institute, a resort or a shop, and they need a website that answers questions and brings in enquiries. These are the problems I hear most often."
       >
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {audiences.map(({ name, icon: Icon, problems }) => (
-            <li key={name} className="rounded-xl border border-line bg-surface p-6">
+            <li key={name} className="rounded-3xl bg-surface p-6 md:p-7">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-accent-soft text-accent-text">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-text">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
-                <h3 className="text-xl">{name}</h3>
+                <h3 className="text-2xl">{name}</h3>
               </div>
-              <p className="eyebrow mt-5">Typical problems</p>
+              <p className="mt-10 text-xs font-semibold text-muted uppercase">Typical problems</p>
               <ul className="mt-2 space-y-2">
                 {problems.map((p) => (
-                  <li key={p} className="border-l-2 border-line pl-3 text-ink-2">
+                  <li key={p} className="border-t border-line pt-2 text-ink-2">
                     {p}
                   </li>
                 ))}
@@ -210,9 +210,9 @@ export default function WorkWithMePage() {
         eyebrow="Services"
         title="Four ways I can help"
         intro="Every project starts with a written scope. You know what you're getting, when, and what it costs before any work begins."
-        className="border-t border-line bg-surface-2"
+        panel
       >
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-2 md:grid-cols-2">
           {services.map((s) => (
             <ServiceCard key={s.slug} service={s} variant="full" />
           ))}
@@ -237,7 +237,6 @@ export default function WorkWithMePage() {
         eyebrow="Who does what"
         title="What you provide, and what I handle"
         intro="Projects go fastest when content is ready early. Here is how the work is usually split."
-        className="border-t border-line"
       >
         <ScopeLists left={{ title: "What you provide", items: youProvide }} right={{ title: "What I handle", items: iHandle }} />
       </Section>
@@ -247,7 +246,6 @@ export default function WorkWithMePage() {
         eyebrow="Scope"
         title="Included, and not included"
         intro="Being clear about this up front avoids awkward conversations later. Anything in the second list can be quoted separately, or I can suggest someone who does it well."
-        className="border-t border-line"
       >
         <ScopeLists
           left={{ title: "Included in a website project", items: included }}
@@ -259,9 +257,8 @@ export default function WorkWithMePage() {
         id="faq"
         eyebrow="FAQ"
         title="Questions clients usually ask"
-        className="border-t border-line"
       >
-        <div className="max-w-3xl">
+        <div className="lg:ml-[33.33%]">
           <FAQ items={workWithMeFaqs} />
         </div>
       </Section>

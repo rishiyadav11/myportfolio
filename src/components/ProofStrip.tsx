@@ -30,13 +30,13 @@ export function ProofStrip() {
         <h2 id="proof-title" className="sr-only">
           What you can check
         </h2>
-        <ul className="grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          <li className="bg-bg py-6 sm:px-6 lg:py-8 lg:pl-0">
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <li className="rounded-3xl bg-surface p-6">
             <p className="flex items-baseline gap-3">
-              <span className="font-display text-5xl leading-none text-accent-text">{liveProjects.length}</span>
-              <span className="font-display text-xl leading-tight text-ink">live sites you can visit</span>
+              <span className="font-display text-5xl font-semibold leading-none text-accent-text">{liveProjects.length}</span>
+              <span className="font-display text-xl font-semibold leading-tight text-ink">live sites you can visit</span>
             </p>
-            <ul className="mt-3 flex flex-wrap gap-x-3 font-mono text-xs">
+            <ul className="mt-3 flex flex-wrap gap-x-3 text-sm">
               {liveProjects.map((p) => (
                 <li key={p.slug}>
                   <a
@@ -52,8 +52,8 @@ export function ProofStrip() {
             </ul>
           </li>
           {facts.map((f) => (
-            <li key={f.title} className="bg-bg py-6 sm:px-6 lg:py-8">
-              <p className="font-display text-xl leading-tight text-ink">{f.title}</p>
+            <li key={f.title} className="rounded-3xl bg-surface p-6">
+              <p className="font-display text-xl font-semibold leading-tight text-ink">{f.title}</p>
               <p className="mt-2 text-[0.9375rem] text-ink-2">{f.text}</p>
             </li>
           ))}

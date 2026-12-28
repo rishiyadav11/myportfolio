@@ -18,7 +18,6 @@ export default function WritingPage() {
   return (
     <>
       <PageMast
-        word="Notes"
         meta={["Field notes", `${posts.length} articles`, "Updated as I go"]}
         crumbs={[{ name: "Writing", path: "/writing" }]}
         title={
@@ -29,32 +28,38 @@ export default function WritingPage() {
         intro="Real problems from real businesses: what was actually going wrong, what I built, and what I'd do differently next time."
       />
       <Container className="pb-8">
-        <ol className="border-b-[1.5px] border-ink">
+        <ol className="space-y-2">
           {sorted.map((post, i) => (
-            <li key={post.slug} className="border-t border-line first:border-t-0">
-              <article className="group relative isolate grid gap-3 py-8 md:grid-cols-12 md:gap-8 md:py-10">
-                {/* Blue fill that wipes up on hover, like the home page's work index */}
+            <li key={post.slug}>
+              <article className="group relative isolate grid gap-4 overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-surface p-6 transition-colors duration-300 hover:text-accent-ink md:grid-cols-12 md:gap-8 md:p-10">
+                {/* Lime fill that wipes up on hover. */}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-[-1rem] inset-y-0 -z-10 origin-bottom scale-y-0 bg-accent transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-y-100 md:inset-x-[-1.5rem]"
+                  className="absolute inset-0 -z-10 translate-y-[101%] bg-accent transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0"
                 />
-                <p className="font-mono text-xs tracking-wide text-muted uppercase transition-colors group-hover:text-accent-ink/80 md:col-span-3 md:pt-2">
-                  <span className="mr-3 text-accent-text group-hover:text-accent-ink">{String(sorted.length - i).padStart(2, "0")}</span>
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <span aria-hidden="true"> · </span>
-                  {post.readingTime} min
+                <p className="flex gap-4 text-xs font-semibold text-muted uppercase transition-colors group-hover:text-accent-ink md:col-span-3 md:block">
+                  <span className="font-display text-ink transition-colors group-hover:text-accent-ink md:mb-3 md:block md:text-5xl md:leading-none">
+                    {String(sorted.length - i).padStart(2, "0")}
+                  </span>
+                  <span>
+                    <time dateTime={post.date}>{formatDate(post.date)}</time>
+                    <span aria-hidden="true"> / </span>
+                    {post.readingTime} min
+                  </span>
                 </p>
                 <div className="md:col-span-8">
-                  <h2 className="text-2xl transition-colors group-hover:text-accent-ink md:text-4xl">
+                  <h2 className="text-2xl transition-colors group-hover:text-accent-ink md:text-[clamp(2rem,3.3vw,3.5rem)]">
                     <Link href={`/writing/${post.slug}`} className="no-underline after:absolute after:inset-0">
                       {post.title}
                     </Link>
                   </h2>
-                  <p className="mt-3 max-w-2xl text-ink-2 transition-colors group-hover:text-accent-ink/85">{post.description}</p>
+                  <p className="mt-4 max-w-2xl leading-snug text-ink-2 transition-colors group-hover:text-accent-ink">
+                    {post.description}
+                  </p>
                 </div>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="hidden size-8 justify-self-end text-ink transition-all duration-500 group-hover:rotate-45 group-hover:text-accent-ink md:col-span-1 md:block"
+                  className="hidden size-12 justify-self-end rounded-full bg-surface-2 p-3 text-ink transition-transform duration-500 group-hover:rotate-45 md:col-span-1 md:block"
                 />
               </article>
             </li>

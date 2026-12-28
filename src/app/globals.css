@@ -3,79 +3,61 @@
 /* ------------------------------------------------------------------
    Design tokens. Every colour is a CSS variable; Tailwind utilities
    (bg-bg, text-ink, text-muted, border-line, bg-accent…) map to them.
-   Light is default; dark follows the OS unless the toggle overrides it.
+   Dark is the default; the header toggle switches to light.
 
-   Palette: cool bone, true black, one electric blue. Poster-like:
-   two neutrals and a single loud colour, nothing in between.
+   Palette: near-black, off-white, one electric lime.
    --accent is for fills and large shapes; --accent-text is the
    AA-safe version for small text on the page background.
+
+   Type: one variable family (Archivo) at two widths. Headlines run
+   extra-wide (125%), interface and body text runs condensed (80%).
    ------------------------------------------------------------------ */
 :root {
-  --bg: #ecebe6;
-  --surface: #f6f5f1;
-  --surface-2: #e0ded6;
-  --ink: #0b0b0b;
-  --ink-2: #2e2e2b;
-  --muted: #64625c;
-  --line: #d3d1c8;
-  --line-strong: #a9a69b;
-  --accent: #2b3dff;
-  --accent-hover: #1f2fe0;
-  --accent-ink: #ffffff;
-  --accent-text: #2333e0;
-  --accent-soft: #dadcff;
-  --success: #1e6b3f;
-  --warning: #8a5a00;
-  --danger: #b3261e;
-  --focus: #2333e0;
-  --shadow: 0 1px 0 rgb(11 11 11 / 0.04), 0 12px 32px -12px rgb(11 11 11 / 0.2);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0b0b;
-    --surface: #141414;
-    --surface-2: #1c1c1b;
-    --ink: #edece6;
-    --ink-2: #c9c8c1;
-    --muted: #8e8c85;
-    --line: #262625;
-    --line-strong: #3d3c39;
-    --accent: #4d5cff;
-    --accent-hover: #6b78ff;
-    --accent-ink: #ffffff;
-    --accent-text: #8c95ff;
-    --accent-soft: #161a4a;
-    --success: #7fc8a3;
-    --warning: #e2b55c;
-    --danger: #f08a80;
-    --focus: #8c95ff;
-    --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0b0b0b;
-  --surface: #141414;
-  --surface-2: #1c1c1b;
-  --ink: #edece6;
-  --ink-2: #c9c8c1;
-  --muted: #8e8c85;
-  --line: #262625;
-  --line-strong: #3d3c39;
-  --accent: #4d5cff;
-  --accent-hover: #6b78ff;
-  --accent-ink: #ffffff;
-  --accent-text: #8c95ff;
-  --accent-soft: #161a4a;
+  --edge: clamp(16px, 1.6vw, 28px);
+  /* Height of the sticky header; full-height sections pull up under it with -mt-(--header-h). */
+  --header-h: calc(44px + 2 * var(--edge));
+  --ease-swap: cubic-bezier(0.7, 0, 0.2, 1);
+  --bg: #141416;
+  --surface: #1b1b1e;
+  --surface-2: #26262a;
+  --ink: #f1f1ee;
+  --ink-2: #c9c9c5;
+  --muted: #92928e;
+  --line: #2a2a2e;
+  --line-strong: #4a4a50;
+  --accent: #d4ff3f;
+  --accent-hover: #e0ff75;
+  --accent-ink: #111111;
+  --accent-text: #d4ff3f;
+  --accent-soft: #2c3312;
   --success: #7fc8a3;
   --warning: #e2b55c;
   --danger: #f08a80;
-  --focus: #8c95ff;
-  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  --focus: #d4ff3f;
+  --shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f1f1ee;
+  --surface: #ffffff;
+  --surface-2: #e3e3de;
+  --ink: #141416;
+  --ink-2: #35353a;
+  --muted: #64645f;
+  --line: #d6d6d0;
+  --line-strong: #a3a39c;
+  --accent: #d4ff3f;
+  --accent-hover: #c4f020;
+  --accent-ink: #111111;
+  --accent-text: #4c6100;
+  --accent-soft: #eaf8b4;
+  --success: #1e6b3f;
+  --warning: #8a5a00;
+  --danger: #b3261e;
+  --focus: #4c6100;
+  --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.35);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -96,8 +78,8 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
 
-  --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
-  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Modular scale, ratio ~1.25, with an oversized display step */
@@ -114,7 +96,7 @@
   --text-7xl: 6rem;
 
   --shadow-card: var(--shadow);
-  --container-content: 80rem; /* 1280px */
+  --container-content: 100rem; /* 1600px */
   --container-prose: 40rem; /* ~65ch at body size */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -129,7 +111,9 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-base);
-    line-height: 1.6;
+    line-height: 1.5;
+    font-weight: 500;
+    font-stretch: 80%;
     text-rendering: optimizeLegibility;
   }
   @media (min-width: 768px) {
@@ -141,28 +125,22 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-stretch: 78%;
-    letter-spacing: -0.025em;
-    line-height: 0.95;
+    font-weight: 600;
+    font-stretch: 125%;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
     color: var(--ink);
     text-wrap: balance;
   }
   h3 {
-    font-stretch: 90%;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.035em;
     line-height: 1.1;
-    font-weight: 700;
   }
-  /* Accent words inside headings (<em>): the same family, but wide and light, in blue.
-     The contrast with the condensed heavy headline is the whole typographic idea. */
+  /* Accent words inside headings (<em>) keep the same type and take the accent colour. */
   h1 em,
   h2 em,
   h3 em {
     font-style: normal;
-    font-stretch: 125%;
-    font-weight: 300;
-    letter-spacing: -0.04em;
     color: var(--accent-text);
   }
   p {
@@ -184,26 +162,33 @@
 }
 
 @layer components {
-  /* Small label above headings: a short accent rule, then sentence-case text. */
+  .font-display {
+    font-stretch: 125%;
+    letter-spacing: -0.04em;
+  }
+
+  /* Small label above headings: a lime dot, then small capitals. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
     font-family: var(--font-sans);
-    font-size: var(--text-sm);
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0;
-    color: var(--ink-2);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
   .eyebrow::before {
     content: "";
-    width: 1.25rem;
-    height: 2px;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 99px;
     background: var(--accent);
     flex-shrink: 0;
   }
 
-  /* Buttons: squared, solid ink; accent wipes up on hover; arrow nudges. */
+  /* Buttons: pills. Primary is lime, secondary is ink; the other colour wipes up on hover. */
   .btn {
     position: relative;
     isolation: isolate;
@@ -214,10 +199,10 @@
     gap: 0.6rem;
     min-height: 3rem;
     padding: 0.75rem 1.25rem;
-    border-radius: 6px;
+    border-radius: 999px;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
     transition:
@@ -248,22 +233,23 @@
     transform: translateX(3px);
   }
   .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary::before {
     background: var(--ink);
-    color: var(--bg);
   }
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    color: var(--accent-ink);
+    color: var(--bg);
   }
   .btn-secondary {
-    background: transparent;
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
   }
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
     color: var(--accent-ink);
-    border-color: var(--accent);
   }
   .btn-ghost {
     min-height: 2.75rem;
@@ -293,6 +279,9 @@
   /* Long-form text (articles, case-study body, legal pages). */
   .prose {
     max-width: var(--container-prose);
+    font-stretch: 95%;
+    font-weight: 400;
+    line-height: 1.65;
     color: var(--ink-2);
   }
   .prose > * + * {
@@ -352,9 +341,8 @@
     padding-left: 1rem;
     color: var(--ink);
     font-family: var(--font-display);
-    font-stretch: 110%;
-    font-weight: 300;
-    font-size: var(--text-xl);
+    font-stretch: 125%;
+    font-size: var(--text-lg);
   }
   .prose table {
     width: 100%;
@@ -467,25 +455,26 @@
 }
 
 /* Theme toggle icon: show the sun in dark mode, the moon in light mode. */
-.theme-icon-sun {
+.theme-icon-moon,
+:root[data-theme="light"] .theme-icon-sun {
   display: none;
 }
-:root[data-theme="dark"] .theme-icon-sun {
+:root[data-theme="light"] .theme-icon-moon {
   display: block;
 }
-:root[data-theme="dark"] .theme-icon-moon {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-icon-sun {
-    display: block;
-  }
-  :root:not([data-theme="light"]) .theme-icon-moon {
-    display: none;
-  }
-}
-
 @media print {
+  /* Dark is the default theme, so switch the text colours for paper. */
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --ink: #000000;
+    --ink-2: #222222;
+    --muted: #555555;
+    --line: #cccccc;
+    --accent-text: #000000;
+    color-scheme: light;
+  }
   /* Only the site chrome: the resume's own <header> inside <article> must still print. */
   header:not(article header),
   footer:not(article footer),
@@ -508,7 +497,7 @@
 }
 
 /* ------------------------------------------------------------------
-   Kinetic type. Huge condensed capitals; each letter is its own span
+   Kinetic type. Huge extra-wide letters; each letter is its own span
    so the width axis (wdth) can be animated per letter.
    ------------------------------------------------------------------ */
 html,
@@ -517,18 +506,17 @@ body {
 }
 .display-x {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 70%;
-  text-transform: uppercase;
-  line-height: 0.8;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 .kin-letter {
   display: inline-block;
-  font-variation-settings: "wdth" var(--w, 70);
+  font-variation-settings: "wdth" var(--w, 125);
   will-change: transform;
 }
-/* Letters land condensed after arriving stretched and from below. CSS, so it runs at first paint;
+/* Letters land wide after arriving condensed and from below. CSS, so it runs at first paint;
    fill-mode "backwards" hands control back to the inline --w the pointer effect sets. */
 @media (prefers-reduced-motion: no-preference) {
   .kin-in .kin-letter {
@@ -539,7 +527,7 @@ body {
     from {
       transform: translateY(70%) scaleY(1.4);
       opacity: 0;
-      font-variation-settings: "wdth" 125;
+      font-variation-settings: "wdth" 62;
     }
   }
 }

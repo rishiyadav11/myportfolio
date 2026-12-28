@@ -1,0 +1,228 @@
+/* Phones: a column (tagline, name, portrait fills the rest). From 768px: name beside the portrait. */
+.hero {
+  --h: max(100svh, 35rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: var(--h);
+  padding-top: var(--header-h);
+  /* The band is off-white on dark and lime on light, where his black jumper needs a bright backdrop. */
+  --band: var(--ink);
+  --band-text: var(--bg);
+}
+:global(:root[data-theme="light"]) .hero {
+  --band: var(--accent);
+  --band-text: var(--accent-ink);
+}
+
+.tagline {
+  position: relative;
+  z-index: 4;
+  padding-top: 0.25rem;
+  text-align: center;
+  font-size: 1.1875rem;
+  line-height: 1;
+  font-weight: 550;
+}
+
+.name {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.75rem;
+  padding-inline: var(--edge);
+  font-size: min(22.5vw, 14svh);
+  line-height: 0.88;
+}
+.name > span:nth-child(2) {
+  text-align: right;
+}
+
+.figure {
+  --ph: 100%;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: -0.5rem;
+}
+.portrait {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 50%;
+  height: var(--ph);
+  width: auto;
+  max-width: none;
+  /* His head sits a little right of the image centre. */
+  transform: translateX(-51.4%);
+  /* Fades into the page at the bottom; low on the right the photo crops his arm, so that edge fades too. */
+  mask-image:
+    linear-gradient(to top, transparent 11%, #000 34%), linear-gradient(to left, transparent, #000 9%),
+    linear-gradient(to top, transparent 24%, #000 40%);
+  mask-composite: intersect, add;
+  pointer-events: none;
+  user-select: none;
+}
+.glow {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: 150%;
+  height: 112%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side,
+    rgb(150 165 185 / 0.4),
+    rgb(145 160 180 / 0.2) 38%,
+    rgb(140 155 175 / 0.06) 70%,
+    transparent
+  );
+  mask-image: linear-gradient(to top, transparent 8%, #000 40%);
+}
+:global(:root[data-theme="light"]) .glow {
+  background: radial-gradient(closest-side, #fff, transparent);
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.ribbon svg {
+  position: absolute;
+  overflow: visible;
+}
+.ribbonWide {
+  display: none;
+}
+.ribbonNarrow {
+  left: 0;
+  width: 100%;
+  bottom: 52%;
+  transform: translateY(50%);
+}
+.band {
+  fill: none;
+  stroke: var(--band);
+  stroke-width: 36;
+}
+.ribbonText {
+  fill: var(--band-text);
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 550;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.badge {
+  position: absolute;
+  z-index: 4;
+  left: var(--edge);
+  bottom: var(--edge);
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+.badgeText {
+  fill: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.plus {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.875rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 1.5px 100% no-repeat;
+}
+
+.meta {
+  position: absolute;
+  z-index: 4;
+  right: var(--edge);
+  bottom: var(--edge);
+  text-align: right;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    --ph: min(var(--h) * 0.73, 92vw);
+    /* Half his head plus breathing room. */
+    --gap: calc(var(--ph) * 0.155 + 1.6vw);
+  }
+  .tagline {
+    padding-top: clamp(0rem, 2.4svh, 1.5rem);
+    font-size: clamp(1.375rem, 2.05vw, 2.25rem);
+  }
+  .name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--ph) * 0.815);
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    transform: translateY(50%);
+    font-size: min(10vw, (50vw - var(--gap) - var(--edge)) / 3.55);
+    line-height: 1;
+  }
+  .name > span:nth-child(1) {
+    text-align: right;
+    padding-right: var(--gap);
+  }
+  .name > span:nth-child(2) {
+    text-align: left;
+    padding-left: var(--gap);
+  }
+  /* Out of the flow so the layers stack against the whole section. */
+  .figure {
+    --ph: inherit;
+    position: static;
+  }
+  .glow {
+    bottom: calc(var(--ph) * -0.05);
+    width: calc(var(--ph) * 1.5);
+    height: calc(var(--ph) * 1.12);
+  }
+  .ribbon {
+    overflow: hidden;
+  }
+  .ribbonNarrow {
+    display: none;
+  }
+  .ribbonWide {
+    display: block;
+    left: 0;
+    width: 100%;
+    bottom: calc(var(--ph) * 0.45);
+    transform: translateY(50%);
+  }
+  .band {
+    stroke-width: 62;
+  }
+  .ribbonText {
+    font-size: 31px;
+    letter-spacing: 0.14em;
+  }
+  .badge {
+    width: 6.75rem;
+    height: 6.75rem;
+    background: none;
+  }
+  .meta {
+    font-size: 0.9375rem;
+  }
+}

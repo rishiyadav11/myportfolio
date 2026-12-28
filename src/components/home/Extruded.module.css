@@ -1,0 +1,19 @@
+.solid {
+  display: block;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.solid svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translateZ(calc(var(--z) * var(--depth)));
+}
+.face {
+  fill: var(--face);
+}
+.side {
+  fill: var(--side);
+}

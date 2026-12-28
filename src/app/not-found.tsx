@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/Container";
+import { KineticText } from "@/components/motion/KineticText";
 import { buttonClass } from "@/components/Button";
 import { latestPosts, formatDate } from "@/content/posts";
 
@@ -20,25 +21,28 @@ const links = [
 export default function NotFound() {
   const posts = latestPosts(3);
   return (
-    <Container className="py-16 md:py-24">
-      <p className="eyebrow mb-3">Error 404</p>
-      <h1 className="max-w-2xl text-4xl md:text-5xl">This page doesn&apos;t exist, or it has moved.</h1>
+    <Container className="pt-6 pb-16 md:pb-24">
+      <p className="eyebrow">Error 404</p>
+      <div aria-hidden="true">
+        <KineticText lines={["404"]} className="display-x text-[min(38vw,34rem)] leading-[0.9] text-accent-text select-none" />
+      </div>
+      <h1 className="mt-6 max-w-[20ch] text-[clamp(2rem,4.6vw,5rem)]">This page doesn&apos;t exist, or it has moved.</h1>
       <p className="mt-5 max-w-xl text-lg text-ink-2">
         Check the address for a typo, or pick up from one of these pages.
       </p>
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {links.map((l) => (
           <li key={l.href}>
             <Link
               href={l.href}
-              className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
+              className="group flex h-full flex-col rounded-3xl bg-surface p-6 no-underline transition-colors hover:bg-surface-2"
             >
-              <span className="font-display text-xl text-ink">{l.label}</span>
+              <span className="font-display text-2xl font-semibold text-ink">{l.label}</span>
               <span className="mt-2 flex-1 text-ink-2">{l.text}</span>
               <ArrowRight
                 aria-hidden="true"
-                className="mt-4 size-4 text-accent-text transition-transform group-hover:translate-x-0.5"
+                className="mt-8 size-10 rounded-full bg-accent p-2.5 text-accent-ink transition-transform duration-300 group-hover:-rotate-45"
               />
             </Link>
           </li>
@@ -46,18 +50,18 @@ export default function NotFound() {
       </ul>
 
       {posts.length > 0 && (
-        <section aria-labelledby="latest-writing" className="mt-16 border-t border-line pt-10">
-          <h2 id="latest-writing" className="text-2xl md:text-3xl">
+        <section aria-labelledby="latest-writing" className="mt-20 md:mt-32">
+          <h2 id="latest-writing" className="text-3xl md:text-5xl">
             Latest writing
           </h2>
-          <ul className="mt-6 divide-y divide-line border-y border-line">
+          <ul className="mt-6 divide-y divide-line">
             {posts.map((p) => (
               <li key={p.slug}>
                 <Link href={`/writing/${p.slug}`} className="group flex flex-col gap-1 py-5 md:flex-row md:items-baseline md:gap-6">
-                  <time dateTime={p.date} className="font-mono text-xs text-muted md:w-28 md:shrink-0">
+                  <time dateTime={p.date} className="text-xs font-semibold text-muted uppercase md:w-28 md:shrink-0">
                     {formatDate(p.date)}
                   </time>
-                  <span className="font-semibold text-ink group-hover:text-accent-text group-hover:underline">{p.title}</span>
+                  <span className="text-lg font-semibold text-ink md:text-2xl group-hover:text-accent-text">{p.title}</span>
                 </Link>
               </li>
             ))}

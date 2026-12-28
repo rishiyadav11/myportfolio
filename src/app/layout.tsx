@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Header } from "@/components/Header";
@@ -7,20 +7,12 @@ import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ScrollMotion } from "@/components/motion/ScrollMotion";
 
-// Display: one variable grotesk with a width axis (62–125). Headlines run condensed and heavy;
-// accent words (<em>) run wide and light; the kinetic type animates between the two.
+// One variable grotesk with a width axis (62–125): headlines run extra-wide, body text condensed.
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
   axes: ["wdth"],
-});
-
-// Body: warm, readable grotesk.
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
-  subsets: ["latin"],
-  display: "swap",
 });
 
 // Mono: only for code and tech badges.
@@ -56,10 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ecebe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
-  ],
+  themeColor: "#141416",
 };
 
 // Applies a saved theme choice before paint so there's no flash.
@@ -70,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${archivo.variable} ${hanken.variable} ${jetbrains.variable} antialiased`}
+      className={`${archivo.variable} ${jetbrains.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

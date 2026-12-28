@@ -171,24 +171,24 @@ export default function WebsiteAuditPage() {
         title="Seven areas, checked the way your visitors and Google see them"
         intro="The audit is for business owners who suspect the website is underperforming but don't know where to start. It works on any platform: WordPress, Wix, Shopify or custom code."
       >
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map(({ title, icon: Icon, checks }) => (
-            <li key={title} className="rounded-xl border border-line bg-surface p-6">
-              <Icon aria-hidden="true" className="size-6 text-accent-text" />
-              <h3 className="mt-4 text-xl">{title}</h3>
+            <li key={title} className="rounded-3xl bg-surface p-6 md:p-7">
+              <Icon aria-hidden="true" className="size-8 text-accent-text" />
+              <h3 className="mt-10 text-2xl">{title}</h3>
               <ul className="mt-3 space-y-2 text-ink-2">
                 {checks.map((c) => (
-                  <li key={c} className="border-l-2 border-line pl-3">
+                  <li key={c} className="border-t border-line pt-2">
                     {c}
                   </li>
                 ))}
               </ul>
             </li>
           ))}
-          <li className="flex flex-col justify-between rounded-xl border border-dashed border-line-strong p-6">
+          <li className="flex flex-col justify-between rounded-3xl bg-accent p-6 md:p-7 lg:col-span-2 [--accent-text:var(--accent-ink)] [--ink-2:var(--accent-ink)] [--ink:var(--accent-ink)]">
             <div>
-              <FileText aria-hidden="true" className="size-6 text-accent-text" />
-              <h3 className="mt-4 text-xl">Not a sales pitch</h3>
+              <FileText aria-hidden="true" className="size-8 text-accent-text" />
+              <h3 className="mt-10 text-2xl">Not a sales pitch</h3>
               <p className="mt-3 text-ink-2">
                 If your site is in good shape, the report will say so. You are free to fix the issues yourself, with
                 your current developer, or with me.
@@ -202,7 +202,7 @@ export default function WebsiteAuditPage() {
         id="deliverable"
         eyebrow="What you receive"
         title="A report you can act on, not a 60-page printout"
-        className="border-t border-line bg-surface-2"
+        panel
       >
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-5 text-lg text-ink-2 md:col-span-7">
@@ -243,12 +243,12 @@ export default function WebsiteAuditPage() {
         <AuditSampleReport />
       </Section>
 
-      <Section id="how" eyebrow="How it works" title="From request to report in about a week" className="border-t border-line">
+      <Section id="how" eyebrow="How it works" title="From request to report in about a week">
         <ProcessSteps steps={auditSteps} />
       </Section>
 
-      <Section id="faq" eyebrow="FAQ" title="Questions about the audit" className="border-t border-line">
-        <div className="max-w-3xl">
+      <Section id="faq" eyebrow="FAQ" title="Questions about the audit">
+        <div className="lg:ml-[33.33%]">
           <FAQ items={auditFaqs} />
         </div>
       </Section>

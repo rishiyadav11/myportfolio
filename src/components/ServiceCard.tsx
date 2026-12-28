@@ -11,27 +11,27 @@ export function ServiceCard({ service, variant = "compact" }: { service: Service
     return (
       <Link
         href={service.href}
-        className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
+        className="group flex h-full flex-col rounded-3xl bg-surface p-6 no-underline transition-colors hover:bg-surface-2"
       >
         <h3 className="text-xl">{service.name}</h3>
         <p className="mt-2 flex-1 text-ink-2">{service.short}</p>
         <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text">
-          Learn more <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
+          Learn more <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:-rotate-45" />
         </span>
       </Link>
     );
   }
   return (
-    <article id={service.slug} className="flex h-full flex-col rounded-xl border border-line bg-surface p-6 md:p-8">
-      <h3 className="text-2xl">{service.name}</h3>
-      <p className="mt-2 text-ink-2">{service.short}</p>
-      <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-line py-4 text-sm">
+    <article id={service.slug} className="flex h-full flex-col rounded-3xl bg-surface p-6 md:p-10">
+      <h3 className="text-2xl md:text-4xl">{service.name}</h3>
+      <p className="mt-4 text-ink-2">{service.short}</p>
+      <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-line py-5">
         <div>
-          <dt className="eyebrow">Starting from</dt>
+          <dt className="text-xs font-semibold text-muted uppercase">Starting from</dt>
           <dd className="mt-1 font-semibold text-ink">{service.price ?? "Price on request"}</dd>
         </div>
         <div>
-          <dt className="eyebrow">Timeline</dt>
+          <dt className="text-xs font-semibold text-muted uppercase">Timeline</dt>
           <dd className="mt-1 font-semibold text-ink">{service.timeline}</dd>
         </div>
       </dl>

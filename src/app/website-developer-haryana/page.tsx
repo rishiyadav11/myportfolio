@@ -103,14 +103,14 @@ export default function HaryanaPage() {
         title="Towns and cities I work with"
         intro="Each place has different businesses and different needs. Here is what I usually see, and how we would normally work together."
       >
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-y divide-line">
           {towns.map((t) => (
-            <li key={t.name} className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
+            <li key={t.name} className="grid gap-2 py-6 md:py-9 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-3">
                 <h3 className="text-2xl">{t.name}</h3>
-                <p className="eyebrow mt-1">{t.meet}</p>
+                <p className="mt-1 text-xs font-semibold text-muted uppercase">{t.meet}</p>
               </div>
-              <p className="text-ink-2 md:col-span-9">{t.text}</p>
+              <p className="text-ink-2 text-lg md:col-span-9">{t.text}</p>
             </li>
           ))}
         </ul>
@@ -128,12 +128,11 @@ export default function HaryanaPage() {
         eyebrow="Remote or on-site"
         title="When a call is enough, and when it's worth meeting"
         intro="You don't pay for travel you don't need. For most websites, calls and a shared preview link are faster than meetings. Some projects genuinely go better face to face."
-        className="border-t border-line"
       >
         <ScopeLists left={{ title: "Remote works well for", items: remote }} right={{ title: "On-site helps with", items: onSite }} />
         {/* TODO(Rishi): confirm the travel policy below (what's covered, what's quoted). */}
-        <div className="mt-8 max-w-3xl rounded-xl border border-line bg-surface-2 p-6">
-          <h3 className="text-xl">Travel</h3>
+        <div className="mt-8 max-w-3xl rounded-3xl bg-surface p-6 md:p-8">
+          <h3 className="text-2xl">Travel</h3>
           <p className="mt-2 text-ink-2">
             Meetings within Mahendragarh district are part of the project. For Gurugram, Rohtak, Jhajjar and other
             towns, I plan visits around the moments that matter, usually the first meeting and launch, and include
@@ -146,7 +145,6 @@ export default function HaryanaPage() {
         id="language"
         eyebrow="Communication"
         title="Hindi or English, whichever you prefer"
-        className="border-t border-line"
       >
         <div className="grid gap-10 md:grid-cols-2">
           <div className="space-y-4 text-ink-2">
@@ -180,7 +178,7 @@ export default function HaryanaPage() {
           eyebrow="Work in Haryana"
           title="Recent websites for Haryana businesses"
           intro={`A few of the ${haryanaWork.length} sites I have built for businesses in Narnaul. More projects, from schools to AI tools, are on the work page.`}
-          className="border-t border-line bg-surface-2"
+          panel
         >
           <div className="grid gap-10 md:grid-cols-2">
             {haryanaWork.slice(0, 4).map((p) => (
@@ -194,11 +192,10 @@ export default function HaryanaPage() {
         id="next"
         eyebrow="Before you call"
         title="Not sure where to start?"
-        className="border-t border-line"
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="text-xl">You have a website, but it isn&apos;t working</h3>
+        <div className="grid gap-2 md:grid-cols-2">
+          <div className="rounded-3xl bg-surface p-6">
+            <h3 className="text-2xl">You have a website, but it isn&apos;t working</h3>
             <p className="mt-2 text-ink-2">
               Start with a{" "}
               <Link href="/website-audit" className="font-semibold text-accent-text underline underline-offset-4">
@@ -207,8 +204,8 @@ export default function HaryanaPage() {
               . You get a written list of what&apos;s wrong and what each fix takes, in 5 to 7 working days.
             </p>
           </div>
-          <div className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="text-xl">You need a new site or a web app</h3>
+          <div className="rounded-3xl bg-surface p-6">
+            <h3 className="text-2xl">You need a new site or a web app</h3>
             <p className="mt-2 text-ink-2">
               See the{" "}
               <Link href="/work-with-me" className="font-semibold text-accent-text underline underline-offset-4">
@@ -220,8 +217,8 @@ export default function HaryanaPage() {
         </div>
       </Section>
 
-      <Section id="faq" eyebrow="FAQ" title="Questions from Haryana businesses" className="border-t border-line">
-        <div className="max-w-3xl">
+      <Section id="faq" eyebrow="FAQ" title="Questions from Haryana businesses">
+        <div className="lg:ml-[33.33%]">
           <FAQ items={haryanaFaqs} />
         </div>
       </Section>

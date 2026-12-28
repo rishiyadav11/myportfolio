@@ -106,10 +106,10 @@ export default function NarnaulPage() {
         title="A developer you can actually meet"
         intro="Most website problems in small businesses are not technical. They come from nobody sitting down to ask how customers find you and what they need to know. Being in the same town makes that conversation easy."
       >
-        <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+        <div className="grid gap-2 md:grid-cols-3">
           {reasons.map((r) => (
-            <div key={r.title} className="bg-surface p-6 md:p-8">
-              <h3 className="text-xl">{r.title}</h3>
+            <div key={r.title} className="rounded-3xl bg-surface p-6 md:p-8">
+              <h3 className="text-2xl">{r.title}</h3>
               <p className="mt-3 text-ink-2">{r.text}</p>
             </div>
           ))}
@@ -120,7 +120,6 @@ export default function NarnaulPage() {
         id="needs"
         eyebrow="Local businesses"
         title="What Narnaul businesses usually need"
-        className="border-t border-line"
       >
         <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
           {needs.map((n) => (
@@ -138,7 +137,7 @@ export default function NarnaulPage() {
           eyebrow="Work in Narnaul"
           title="Websites I've built for Narnaul businesses"
           intro={`${local.length} live sites for hospitals, institutes, hotels, shops and local brands. Open any of them on your phone and judge for yourself how quickly they load and how easy it is to get in touch.`}
-          className="border-t border-line bg-surface-2"
+          panel
         >
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             {shown.map((p) => (
@@ -147,7 +146,7 @@ export default function NarnaulPage() {
           </div>
           {more.length > 0 && (
             <div className="mt-12 border-t border-line pt-6">
-              <h3 className="eyebrow font-mono">Also in Narnaul</h3>
+              <h3 className="eyebrow font-stretch-[80%]">Also in Narnaul</h3>
               <ul className="mt-3 flex flex-wrap gap-x-6">
                 {more.map((p) => (
                   <li key={p.slug}>
@@ -163,11 +162,11 @@ export default function NarnaulPage() {
       )}
 
       <Section id="steps" eyebrow="How it works" title="How a project runs in Narnaul">
-        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.title} className="border-t-2 border-accent pt-4">
-              <span className="font-mono text-sm text-accent-text">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 text-xl">{s.title}</h3>
+            <li key={s.title} className="rounded-3xl bg-surface p-6">
+              <span className="font-display text-7xl leading-none font-semibold text-accent-text">{i + 1}</span>
+              <h3 className="mt-10 text-xl">{s.title}</h3>
               <p className="mt-2 text-ink-2">{s.text}</p>
             </li>
           ))}
@@ -186,7 +185,6 @@ export default function NarnaulPage() {
         id="area"
         eyebrow="Where I work"
         title="Narnaul and the rest of Mahendragarh district"
-        className="border-t border-line"
       >
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 text-ink-2 md:col-span-5">
@@ -208,7 +206,7 @@ export default function NarnaulPage() {
             </p>
           </div>
           <div className="md:col-span-7">
-            <div className="overflow-hidden rounded-xl border border-line bg-surface-2">
+            <div className="overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-surface">
               <iframe
                 src="https://www.google.com/maps?q=Narnaul,+Haryana&output=embed"
                 title="Map of Narnaul, Haryana"
@@ -221,8 +219,8 @@ export default function NarnaulPage() {
         </div>
       </Section>
 
-      <Section id="faq" eyebrow="FAQ" title="Questions from Narnaul business owners" className="border-t border-line">
-        <div className="max-w-3xl">
+      <Section id="faq" eyebrow="FAQ" title="Questions from Narnaul business owners">
+        <div className="lg:ml-[33.33%]">
           <FAQ items={narnaulFaqs} />
         </div>
       </Section>

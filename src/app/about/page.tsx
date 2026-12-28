@@ -76,7 +76,6 @@ export default function AboutPage() {
     <>
       <JsonLd data={personSchema()} />
       <PageMast
-        word="About"
         meta={["Profile", site.location.label, "Open to remote"]}
         crumbs={[{ name: "About", path: "/about" }]}
         title={
@@ -85,28 +84,28 @@ export default function AboutPage() {
           </>
         }
       />
-      <Container className="pt-12 pb-16 md:pt-16 md:pb-24">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-14">
+      <Container className="pb-12 md:pb-20">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-(--edge)">
           <div className="md:col-span-5">
             <div className="md:sticky md:top-24">
-            <Image
+              <Image
               src={site.photo.src}
               alt={site.photo.alt}
               width={site.photo.width}
               height={site.photo.height}
               priority
-              sizes="(min-width: 1200px) 440px, (min-width: 768px) 40vw, 100vw"
-              className="h-auto w-full max-w-md -rotate-2 border-[1.5px] border-ink bg-surface p-1.5 shadow-[0_20px_40px_-18px_rgb(0_0_0/0.5)]"
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="h-auto w-full rounded-[clamp(20px,2.4vw,40px)] bg-surface"
             />
-            <p className="mt-4 font-mono text-xs tracking-wide text-muted uppercase">Rishi Yadav · {site.location.label}</p>
+            <p className="mt-4 text-xs font-semibold text-muted uppercase">Rishi Yadav · {site.location.label}</p>
             </div>
           </div>
-          <div className="md:col-span-7">
+          <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
             {/* TODO: Rishi to review this story. Facts used are all from the resume PDF. */}
-            <p className="font-display text-3xl leading-[1.05] font-extrabold tracking-tight [font-stretch:80%] md:text-4xl">
+            <p className="font-display text-2xl leading-[1.08] font-semibold md:text-[clamp(2rem,3.3vw,3.5rem)]">
               I&apos;m Rishi Yadav. Almost everything I&apos;ve built started with someone telling me about a bad day.
             </p>
-            <div className="prose mt-8 text-lg">
+            <div className="prose mt-8 text-lg md:mt-12">
               <p>
                 A repair shop where
                 the phone never stopped ringing with &ldquo;is my laptop ready?&rdquo;. A gym where members, leads and
@@ -132,7 +131,7 @@ export default function AboutPage() {
                 for a remote team that puts engineers in front of customers.
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-2">
               <Link href="/work" className={buttonClass("primary")}>
                 See my work <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
@@ -148,14 +147,13 @@ export default function AboutPage() {
         id="values"
         eyebrow="How I work"
         title="How I work on a team"
-        className="border-t-[1.5px] border-ink"
       >
-        <ol data-reveal-stagger className="border-t-[1.5px] border-ink">
+        <ol data-reveal-stagger className="space-y-2">
           {values.map((v, i) => (
-            <li key={v.title} className="grid gap-3 border-b border-line py-8 md:grid-cols-12 md:gap-8 md:py-10">
-              <span className="font-mono text-sm text-accent-text md:col-span-1">0{i + 1}</span>
-              <h3 className="text-3xl md:col-span-5 md:text-5xl">{v.title}</h3>
-              <p className="text-lg text-ink-2 md:col-span-6 md:pt-2">{v.text}</p>
+            <li key={v.title} className="grid gap-5 rounded-[clamp(20px,2.4vw,40px)] bg-surface p-6 md:grid-cols-12 md:items-end md:gap-8 md:p-10">
+              <span className="font-display text-7xl leading-[0.8] font-semibold text-accent-text md:col-span-2 md:text-9xl md:leading-[0.75]">{i + 1}</span>
+              <h3 className="text-3xl md:col-span-6 md:text-5xl">{v.title}</h3>
+              <p className="text-lg leading-snug text-ink-2 md:col-span-4">{v.text}</p>
             </li>
           ))}
         </ol>
@@ -165,14 +163,13 @@ export default function AboutPage() {
         id="clients"
         eyebrow="For businesses"
         title="How a project with me runs"
-        className="border-t border-line"
       >
         <div className="grid gap-10 md:grid-cols-12">
           <dl className="space-y-6 md:col-span-7">
             {terms.map((t) => (
               <div key={t.label}>
-                <dt className="font-semibold text-ink">{t.label}</dt>
-                <dd className="mt-1 max-w-prose text-ink-2">{t.text}</dd>
+                <dt className="font-display text-2xl font-semibold text-ink">{t.label}</dt>
+                <dd className="mt-2 max-w-prose text-ink-2">{t.text}</dd>
               </div>
             ))}
             <div>
@@ -188,7 +185,7 @@ export default function AboutPage() {
             </div>
           </dl>
           <div className="md:col-span-5">
-            <h3 className="text-xl">Core stack</h3>
+            <h3 className="text-2xl">Core stack</h3>
             <StackBadges items={coreStack} className="mt-4" />
             <Link
               href="/engineering"
@@ -200,12 +197,12 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="now" eyebrow="Now" title="What I'm working on now" className="border-t border-line">
+      <Section id="now" eyebrow="Now" title="What I'm working on now">
         <div className="grid gap-10 md:grid-cols-12">
-          <ul className="space-y-4 md:col-span-7">
+          <ul className="space-y-4 text-lg md:col-span-7 md:text-2xl md:leading-snug">
             {now.map((item) => (
               <li key={item.text} className="flex gap-3 text-ink-2">
-                <span aria-hidden="true" className="mt-3 size-1.5 shrink-0 rounded-full bg-accent" />
+                <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-accent" />
                 {item.href ? (
                   <Link href={item.href} className="underline decoration-line-strong hover:decoration-ink">
                     {item.text}
@@ -217,7 +214,7 @@ export default function AboutPage() {
             ))}
           </ul>
           <div className="md:col-span-5">
-            <h3 className="text-xl">Find me elsewhere</h3>
+            <h3 className="text-2xl">Find me elsewhere</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {socials.map((s) => (
                 <li key={s.label}>

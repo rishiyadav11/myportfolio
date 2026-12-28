@@ -20,8 +20,8 @@ export function ogImage({ title, eyebrow = "rishiyadav.space" }: { title: string
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f3efe6",
-          color: "#141312",
+          background: "#141416",
+          color: "#f1f1ee",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
@@ -32,7 +32,7 @@ export function ogImage({ title, eyebrow = "rishiyadav.space" }: { title: string
             fontSize: 26,
             letterSpacing: 2,
             textTransform: "uppercase",
-            color: "#b5360d",
+            color: "#d4ff3f",
             fontFamily: "monospace",
           }}
         >
@@ -46,13 +46,13 @@ export function ogImage({ title, eyebrow = "rishiyadav.space" }: { title: string
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "2px solid #141312",
+            borderTop: "2px solid #d4ff3f",
             paddingTop: 28,
             fontSize: 28,
           }}
         >
           <span style={{ display: "flex", fontWeight: 600 }}>Rishi Yadav</span>
-          <span style={{ display: "flex", color: "#6b665f" }}>Full-stack developer · Narnaul, Haryana</span>
+          <span style={{ display: "flex", color: "#a5a5a0" }}>Forward deployed engineer · India</span>
         </div>
       </div>
     ),
