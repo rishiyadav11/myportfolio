@@ -19,7 +19,7 @@ export const site = {
     postalCode: "123001",
     label: "Narnaul, Haryana, India",
   },
-  email: "photonics54yadav@gmail.com",
+  email: "rishi54yadav@gmail.com",
   phone: {
     e164: "+918708905369",
     display: "+91 87089 05369",
