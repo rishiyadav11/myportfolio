@@ -66,7 +66,7 @@ export type Project = {
   region?: "Narnaul" | "Haryana" | "Delhi NCR" | "India";
   featured?: boolean;
   /** Short technical note shown on /engineering. */
-  architecture?: { what: string; why: string; tradeoffs: string };
+  architecture?: { title: string; what: string; why: string; tradeoffs: string };
   screenshots: {
     desktop: string;
     mobile: string;
@@ -170,12 +170,39 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "Llama 3", "Qdrant", "LangChain", "Next.js"],
     featured: true,
     architecture: {
+      title: "grounded AI replies",
       what: "A FastAPI service retrieves business-specific context from a Qdrant vector store and passes it to Llama 3 to draft a review reply, which a person approves in a Next.js dashboard.",
       why: "Generic LLM replies read as canned. Grounding each reply in the business's own details (services, hours, tone) keeps responses specific without fine-tuning a model per customer.",
       tradeoffs:
         "Retrieval adds latency and an extra service to run, but it keeps per-business data editable and avoids retraining. A human approval step trades full automation for fewer embarrassing replies.",
     },
     screenshots: shots("reviewboost-ai", "ReviewBoost AI"),
+  },
+  {
+    slug: "yes-quote",
+    client: "Yes",
+    industry: "SaaS & AI",
+    year: 2026,
+    url: "https://yesquote.vercel.app/",
+    summary: "Quoting tool for painters and remodelers: send a price as a link, get a yes, know who to follow up.",
+    problem:
+      "Painters and remodelers send a price, the customer goes quiet, and nobody knows whether the quote was even opened.",
+    built: [
+      "A quote page customers open without an account, to say yes, ask a question or say not now",
+      "An owner's board showing which quotes were opened, who has replied and who to message today",
+      "Follow-up messages already written, sent from the owner's own WhatsApp or texts",
+      "Business accounts with a 14-day free trial, and prices in each country's currency",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL"],
+    featured: true,
+    architecture: {
+      title: "quotes that track themselves",
+      what: "A Next.js app on Postgres. Each quote gets a long random link the customer opens without signing in. Opens and replies are saved to the quote, and the owner's board works out the next step from its dates.",
+      why: "The customer should be able to answer in one tap, so there's no login on their side. Opens are counted in the browser, so a WhatsApp link preview doesn't look like a customer reading the quote.",
+      tradeoffs:
+        "Messages go out from the owner's own phone, not from a server. It means one more tap for the owner, but the customer hears from someone they know. Anyone holding a link can see that one quote, so links are unguessable and kept out of search.",
+    },
+    screenshots: shots("yes-quote", "Yes"),
   },
 
   // Added 15 Oct 2026. Summaries and "built" lists describe what is visible on each

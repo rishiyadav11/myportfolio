@@ -1,0 +1,43 @@
+import Image from "next/image";
+
+A painter visits a house, measures the kitchen, works out a price and sends it. Then nothing happens.
+
+Maybe the customer is comparing prices. Maybe they have a question they feel awkward asking. Maybe they never opened the message. From the painter's side, all three look the same: silence. The next job starts, the follow-up gets forgotten, and someone else wins the work.
+
+That's the problem behind [Yes](https://yesquote.vercel.app/), a quoting tool I built for painters and remodelers.
+
+<Image
+  src="/work/yes-quote-desktop.webp"
+  alt="Yes home page: the headline “Send a quote. Get a yes.” beside an example $2,400 kitchen repaint quote with a “Yes, go ahead” button"
+  width={1440}
+  height={900}
+  sizes="(min-width: 768px) 65ch, 100vw"
+/>
+
+## A quote should be easy to answer
+
+The owner types the job, the price and what's included. Yes turns that into a link. The customer opens it and has three choices: say yes, ask a question, or say not now.
+
+There's no account to create and no app to install. The page also says plainly that tapping Yes doesn't charge anything, because a big button next to a big number can make people nervous.
+
+"Not now" matters as much as "Yes". A clear no-for-now is more useful to a small business than another week of guessing.
+
+## Telling the owner who to message today
+
+I didn't want the owner's screen to be another dashboard to study. It answers one question: who should I message today?
+
+If a quote gets no answer, it comes back to the top of the list after two days, then three, then five. The message is already written, and it changes depending on whether the customer has opened the quote. After three follow-ups, Yes stops asking. At that point another nudge is just pestering.
+
+## Small decisions that mattered
+
+- **Messages come from the owner's own phone.** Yes opens WhatsApp or texts with the message filled in, and the owner presses send. It's one more tap than full automation, but the customer hears from the person who stood in their kitchen.
+- **Link previews don't count as opens.** WhatsApp fetches a link to build its preview. If that counted, every quote would look opened straight away. So an open is recorded only when the page runs in a real browser.
+- **The preview gives nothing away.** Links get forwarded to group chats. The preview says a quote is ready, and never shows the name, the job or the price.
+
+## What I don't know yet
+
+Yes is new, so I don't have a win rate to show you. The follow-up gaps of two, three and five days are my starting guess, and real quotes should change them.
+
+What I'm sure of is the shape of the problem. Making the quote was never the hard part. Knowing what happened to it was.
+
+You can [try Yes free for 14 days](https://yesquote.vercel.app/), or read the [case study](/work/yes-quote) for how it's built.

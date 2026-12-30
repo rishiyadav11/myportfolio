@@ -38,6 +38,8 @@ const descriptions: Record<string, string> = {
     "RB Health Club case study: a gym website with programme pages, membership plans and a simple enquiry flow for people checking plans on their phones.",
   "reviewboost-ai":
     "ReviewBoost AI case study: an AI tool that drafts replies to customer reviews with Llama 3 and retrieval over each business's own details, approved by a person.",
+  "yes-quote":
+    "Yes case study: a quoting tool for painters and remodelers. Send a price as a link, see when it's opened, get a yes in one tap and know who to follow up.",
   "vijay-hospital":
     "Vijay Hospital case study: a bilingual English and Hindi website for a multispeciality hospital in Narnaul, with department, doctor and appointment pages.",
   "gice-academy":

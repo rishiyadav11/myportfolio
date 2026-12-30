@@ -14,6 +14,14 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "quotes-that-go-quiet",
+    title: "The hard part of a quote is the silence after it",
+    description:
+      "Why I built Yes, a small tool that lets painters and remodelers send a price as a link, see when it's opened and know who to follow up.",
+    date: "2026-12-30",
+    readingTime: 3,
+  },
+  {
     slug: "forward-deployed-engineer-without-the-title",
     title: "I was a forward deployed engineer before I knew the title",
     description:

@@ -21,15 +21,15 @@ export const metadata = pageMetadata({
   type: "profile",
 });
 
-// ReviewBoost AI's note lives on the project itself; the rest are in engineering.ts.
+// Notes for ReviewBoost AI and Yes live on the projects themselves; the rest are in engineering.ts.
 const notes: EngineeringNote[] = [
   ...projects
     .filter((p) => p.architecture)
     .map((p) => ({
-      slug: p.slug,
-      title: `${p.client}: grounded AI replies`,
-      projectSlug: p.slug,
       ...p.architecture!,
+      slug: p.slug,
+      title: `${p.client}: ${p.architecture!.title}`,
+      projectSlug: p.slug,
     })),
   ...engineeringNotes,
 ];

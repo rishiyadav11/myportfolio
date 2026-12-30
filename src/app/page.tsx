@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 // Products that solved a specific problem first, then the sites.
 const REEL = [
   "happy-laptops-repair",
+  "yes-quote",
   "reviewboost-ai",
   "rb-health-club",
   "revonix-labs",
